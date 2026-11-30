@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI PSAS 1 Pendidikan Pancasila Kelas 7 — SMP Kristen Pelangi Kasih</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            garuda: {
+              red: '#DC2626',
+              darkRed: '#991B1B',
+              gold: '#F59E0B',
+              amber: '#D97706',
+              indigo: '#1E1B4B',
+              navy: '#312E81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .nusantara-pattern {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.15) 1.5px, transparent 1.5px), radial-gradient(rgba(220, 38, 38, 0.1) 1.5px, #1E1B4B 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-indigo-950">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('hub')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-red-700 to-indigo-900 flex items-center justify-center text-amber-300 shadow-md ring-2 ring-amber-400/50 shrink-0">
+          <!-- Garuda/Shield Emblem SVG -->
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8l1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5-2.5-2.5 3.5-.5L12 8z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-sm sm:text-base text-indigo-950 tracking-tight">GARUDA QUEST</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 rounded-full border border-amber-300">PSAS 1 2026/2027</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate max-w-[170px] sm:max-w-none">Pendidikan Pancasila Kelas 7 • SMP Kristen Pelangi Kasih</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs & Gamification HUD -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Nav Pills (Desktop) -->
+        <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+          <button onclick="switchView('hub')" id="nav-hub" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-950 shadow-sm">
+            Peta Misi
+          </button>
+          <button onclick="startFullExam()" id="nav-exam" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-indigo-950 transition">
+            Simulasi 40 Soal
+          </button>
+          <button onclick="switchView('blueprint')" id="nav-blueprint" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-indigo-950 transition">
+            Kisi-Kisi & Analisis
+          </button>
+          <button onclick="switchView('report')" id="nav-report" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-indigo-950 transition">
+            Rapor & Sertifikat
+          </button>
+        </nav>
+
+        <!-- HUD Counters -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Streak -->
+          <div title="Streak Jawaban Benar" class="flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-700 px-2.5 py-1 rounded-xl text-xs font-bold">
+            <span>🔥</span>
+            <span id="hud-streak">0</span>
+          </div>
+          <!-- XP -->
+          <div title="Total XP" class="flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-extrabold">
+            <span>⭐</span>
+            <span id="hud-xp">0</span>
+            <span class="hidden sm:inline text-[10px] font-semibold">XP</span>
+          </div>
+          <!-- Energy/Lives -->
+          <div title="Energi Belajar" class="hidden sm:flex items-center gap-1 bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-1 rounded-xl text-xs font-bold">
+            <span>❤️</span>
+            <span id="hud-energy">5</span>
+          </div>
+          <!-- Sound Toggle -->
+          <button onclick="toggleSound()" id="btn-sound" title="Suara Efek" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition border border-slate-200">
+            <svg id="icon-sound-on" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Strip -->
+    <div class="flex md:hidden border-t border-slate-200 bg-slate-50 px-2 py-1.5 gap-1 overflow-x-auto">
+      <button onclick="switchView('hub')" id="mnav-hub" class="mnav-btn flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-900 text-white">Peta Misi</button>
+      <button onclick="startFullExam()" id="mnav-exam" class="mnav-btn flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">Simulasi 40</button>
+      <button onclick="switchView('blueprint')" id="mnav-blueprint" class="mnav-btn flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">Kisi-Kisi</button>
+      <button onclick="switchView('report')" id="mnav-report" class="mnav-btn flex-1 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">Rapor</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: GAME HUB & PETA MISI                              -->
+    <!-- ========================================================= -->
+    <section id="view-hub" class="space-y-6 animate-pop">
+      <!-- Hero Banner Nusantara Modern -->
+      <div class="nusantara-pattern rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-indigo-800">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-gradient-to-br from-red-600/30 to-amber-500/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-amber-400/40 text-amber-300 text-xs font-bold">
+              <span>🇮🇩</span>
+              <span>Media Pembelajaran Interaktif • Kisi-Kisi Resmi PSAS 1</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+              Taklukkan 40 Tantangan <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-red-400">Pendidikan Pancasila</span>
+            </h1>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+              Jelajahi 4 Zona Misi atau uji ketangguhanmu dalam Simulasi Ujian Lengkap (PG, PG Kompleks, Isian Singkat, &amp; Uraian HOTS) sesuai kisi-kisi SMP Kristen Pelangi Kasih Tahun Pelajaran 2026/2027.
+            </p>
+
+            <!-- Student Identity Quick Input -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 max-w-xl">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                <div class="sm:col-span-6">
+                  <label class="block text-[11px] font-semibold text-amber-200 mb-1">Nama Lengkap Siswa</label>
+                  <input type="text" id="input-student-name" placeholder="Ketik namamu..." oninput="saveProfile()"
+                    class="w-full px-3 py-2 rounded-xl bg-white/95 text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-semibold text-amber-200 mb-1">Kelas</label>
+                  <select id="input-student-class" onchange="saveProfile()"
+                    class="w-full px-3 py-2 rounded-xl bg-white/95 text-slate-900 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <option value="7A">Kelas 7A</option>
+                    <option value="7B">Kelas 7B</option>
+                    <option value="7C">Kelas 7C</option>
+                    <option value="7">Kelas 7</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-3 pt-0 sm:pt-5">
+                  <button onclick="startFullExam()"
+                    class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-indigo-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition transform active:scale-95">
+                    Mulai Ujian
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Rank Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-indigo-200 font-medium">Pangkat Karakter Saat Ini</p>
+                  <h2 id="rank-title" class="text-lg sm:text-xl font-extrabold text-amber-300">Tunas Garuda Muda</h2>
+                </div>
+                <div id="rank-badge-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-red-600 flex items-center justify-center text-2xl shadow-lg animate-float">
+                  🛡️
+                </div>
+              </div>
+
+              <!-- Progress bar to next rank -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-indigo-100">Progres Penguasaan</span>
+                  <span id="hub-progress-text" class="text-amber-300">0 / 40 Soal (0%)</span>
+                </div>
+                <div class="w-full h-3 bg-indigo-950/80 rounded-full overflow-hidden p-0.5 border border-white/10">
+                  <div id="hub-progress-bar" class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Quick Badges Row -->
+              <div class="pt-1">
+                <p class="text-[11px] font-semibold text-indigo-200 mb-2">Lencana Pencapaian (Badges):</p>
+                <div id="badges-container" class="grid grid-cols-4 gap-2">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL-TIME STATS GRID -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">⭐</div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Poin / XP</p>
+            <p id="stat-xp" class="text-xl sm:text-2xl font-extrabold text-slate-900">0 XP</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">🎯</div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Soal Selesai</p>
+            <p id="stat-completed" class="text-xl sm:text-2xl font-extrabold text-slate-900">0 <span class="text-xs font-semibold text-slate-400">/ 40</span></p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">📈</div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Akurasi Jawaban</p>
+            <p id="stat-accuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0%</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">🧠</div>
+          <div>
+            <p class="text-xs font-medium text-slate-500">Skor Simulasi (0-100)</p>
+            <p id="stat-grade" class="text-xl sm:text-2xl font-extrabold text-rose-600">0.0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL KOGNITIF MINI BAR -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-900">Penguasaan Level Kognitif Kisi-Kisi</h3>
+            <p class="text-xs text-slate-500">Distribusi indikator L1 (Pengetahuan), L2 (Aplikasi), dan L3 (Penalaran HOTS)</p>
+          </div>
+          <button onclick="resetAllProgress()" class="self-start sm:self-auto text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-xl transition">
+            Reset Progres Latihan
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- L1 -->
+          <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-xs font-bold text-sky-900">L1 • Pengetahuan &amp; Pemahaman (C1-C2)</span>
+              <span id="cog-l1-text" class="text-xs font-extrabold text-sky-700">0/10</span>
+            </div>
+            <div class="w-full h-2.5 bg-sky-200/70 rounded-full overflow-hidden">
+              <div id="cog-l1-bar" class="h-full bg-sky-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <!-- L2 -->
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-xs font-bold text-amber-900">L2 • Aplikasi Konsep (C3)</span>
+              <span id="cog-l2-text" class="text-xs font-extrabold text-amber-700">0/20</span>
+            </div>
+            <div class="w-full h-2.5 bg-amber-200/70 rounded-full overflow-hidden">
+              <div id="cog-l2-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <!-- L3 -->
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-xs font-bold text-rose-900">L3 • Penalaran HOTS (C4-C5)</span>
+              <span id="cog-l3-text" class="text-xs font-extrabold text-rose-700">0/10</span>
+            </div>
+            <div class="w-full h-2.5 bg-rose-200/70 rounded-full overflow-hidden">
+              <div id="cog-l3-bar" class="h-full bg-rose-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 ZONA MISI (BAB / TUJUAN PEMBELAJARAN) -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-indigo-950">Peta 4 Zona Misi Belajar</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Pilih zona materi sesuai Tujuan Pembelajaran pada kisi-kisi atau kerjakan Simulasi Ujian Lengkap.</p>
+          </div>
+          <button onclick="startFullExam()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold shadow-md transition">
+            <span>🚀</span>
+            <span>Mode Simulasi Ujian Lengkap (40 Soal)</span>
+          </button>
+        </div>
+
+        <div id="zones-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ARENA LATIHAN / SIMULASI SOAL                     -->
+    <!-- ========================================================= -->
+    <section id="view-arena" class="hidden space-y-5 animate-pop">
+      <!-- Arena Top Control Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="switchView('hub')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>←</span>
+            <span>Peta Misi</span>
+          </button>
+          <div>
+            <span id="arena-mode-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">Zona 1</span>
+            <h2 id="arena-title" class="font-display font-bold text-sm sm:text-base text-slate-900">Sejarah Kelahiran Pancasila</h2>
+          </div>
+        </div>
+
+        <!-- Timer & Quick Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm font-bold shadow-inner">
+            <span>⏱️</span>
+            <span id="arena-timer">60:00</span>
+          </div>
+          <button onclick="toggleNavigatorModal()" class="lg:hidden px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold">
+            Daftar Soal
+          </button>
+          <button onclick="finishSessionAndShowReport()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+            Selesai &amp; Lihat Rapor
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Arena Layout: Left Question Card + Right Number Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Workspace (8 Cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+            <!-- Question Meta Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-indigo-950 text-white font-display font-extrabold text-xs sm:text-sm">
+                  Soal No. 1
+                </span>
+                <span id="q-type-badge" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">
+                  Pilihan Ganda
+                </span>
+                <span id="q-level-badge" class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-900 font-bold text-xs">
+                  L1 (C1)
+                </span>
+              </div>
+
+              <!-- Ragu-ragu Toggle -->
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                <input type="checkbox" id="q-flag-checkbox" onchange="toggleFlagCurrent()" class="rounded text-amber-500 focus:ring-amber-400" />
+                <span>Ragu-ragu</span>
+              </label>
+            </div>
+
+            <!-- Materi & Indikator Kisi-kisi Pill -->
+            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/70 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span><strong class="text-slate-800">Materi:</strong> <span id="q-materi-text">-</span></span>
+              <span class="text-[11px] text-indigo-700 font-semibold" id="q-zone-text">Zona 1</span>
+            </div>
+
+            <!-- Optional Stimulus Box -->
+            <div id="q-stimulus-box" class="hidden bg-indigo-50/70 border-l-4 border-indigo-600 rounded-r-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-indigo-950 mb-1 flex items-center gap-1.5">
+                <span>📖</span>
+                <span>Stimulus / Ilustrasi Kasus:</span>
+              </p>
+              <p id="q-stimulus-text"></p>
+            </div>
+
+            <!-- Question Prompt -->
+            <div class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed" id="q-prompt-text">
+              Memuat pertanyaan...
+            </div>
+
+            <!-- Dynamic Answer Input Area -->
+            <div id="q-answer-area" class="space-y-3 pt-1">
+              <!-- Rendered based on question type (PG, PGK, ISIAN, URAIAN) -->
+            </div>
+
+            <!-- Feedback & Pembahasan Box -->
+            <div id="q-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border transition-all animate-pop">
+              <div class="flex items-start gap-3">
+                <div id="q-feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 font-bold">
+                  ✓
+                </div>
+                <div class="space-y-1.5 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 id="q-feedback-title" class="font-display font-extrabold text-sm sm:text-base">Jawaban Tepat!</h4>
+                    <span id="q-feedback-xp" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-200/80 text-amber-950">+25 XP</span>
+                  </div>
+                  <p id="q-feedback-explanation" class="text-xs sm:text-sm leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Buttons -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-xs sm:text-sm font-bold transition">
+                ← Sebelumnya
+              </button>
+
+              <div class="text-xs font-semibold text-slate-500">
+                Soal <span id="q-pos-current" class="text-slate-900 font-bold">1</span> dari <span id="q-pos-total">40</span>
+              </div>
+
+              <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                Selanjutnya →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Navigator (4 Cols on Desktop) -->
+        <aside id="navigator-panel" class="hidden lg:block lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4 sticky top-20">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-slate-900">Navigasi Nomor Soal</h3>
+            <span id="nav-answered-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">0 / 40 Terjawab</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar / Selesai</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Perlu Evaluasi</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum Dijawab</div>
+          </div>
+
+          <!-- Number Grid -->
+          <div id="q-navigator-grid" class="grid grid-cols-5 gap-2 max-h-[360px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: KISI-KISI & ANALISIS KOGNITIF                     -->
+    <!-- ========================================================= -->
+    <section id="view-blueprint" class="hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-bold mb-2">
+              Dokumen Resmi • SMP Kristen Pelangi Kasih Lumajang
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Pemetaan 40 Indikator Kisi-Kisi PSAS 1</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Klik tombol "Latih" pada nomor soal mana pun untuk langsung berlatih indikator tersebut.</p>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap gap-2">
+            <select id="filter-zone" onchange="renderBlueprintTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 text-slate-700">
+              <option value="all">Semua Zona / Bab</option>
+              <option value="1">Zona 1: Sejarah Pancasila</option>
+              <option value="2">Zona 2: Kedudukan Pancasila</option>
+              <option value="3">Zona 3: Norma &amp; Aturan</option>
+              <option value="4">Zona 4: Hak &amp; Kewajiban</option>
+            </select>
+            <select id="filter-type" onchange="renderBlueprintTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 text-slate-700">
+              <option value="all">Semua Bentuk Soal</option>
+              <option value="PG">Pilihan Ganda (1-20)</option>
+              <option value="PGK">PG Kompleks (21-30)</option>
+              <option value="ISIAN">Isian Singkat (31-35)</option>
+              <option value="URAIAN">Uraian HOTS (36-40)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-indigo-950 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-3.5 font-bold">No</th>
+                <th class="py-3 px-3.5 font-bold">Materi</th>
+                <th class="py-3 px-3.5 font-bold">Indikator Soal Kisi-Kisi</th>
+                <th class="py-3 px-3.5 font-bold">Level</th>
+                <th class="py-3 px-3.5 font-bold">Bentuk</th>
+                <th class="py-3 px-3.5 font-bold">Status</th>
+                <th class="py-3 px-3.5 font-bold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="blueprint-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: RAPOR AKHIR & SERTIFIKAT KELULUSAN                -->
+    <!-- ========================================================= -->
+    <section id="view-report" class="hidden space-y-6 animate-pop">
+      <!-- Certificate Card -->
+      <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-red-950 rounded-3xl p-6 sm:p-10 text-white shadow-2xl border-4 border-amber-400/80 relative overflow-hidden">
+        <div class="absolute inset-0 nusantara-pattern opacity-30 pointer-events-none"></div>
+        <div class="relative z-10 text-center max-w-3xl mx-auto space-y-4">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300 text-amber-300 text-xs font-extrabold uppercase tracking-widest">
+            <span>🏆</span>
+            <span>Sertifikat Capaian Belajar PSAS 1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-indigo-200 uppercase tracking-wider font-semibold">SMP KRISTEN PELANGI KASIH LUMAJANG • TAHUN PELAJARAN 2026/2027</p>
+          <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-white">
+            Diberikan Kepada: <span id="cert-student-name" class="text-amber-300 underline decoration-amber-400/50 underline-offset-8">Siswa Hebat Kelas 7</span>
+          </h2>
+          <p class="text-sm text-indigo-100">
+            Kelas <strong id="cert-student-class" class="text-white">7</strong> — Telah menyelesaikan latihan evaluasi berbasis kisi-kisi Pendidikan Pancasila dengan predikat:
+          </p>
+          <div class="py-2">
+            <span id="cert-predicate" class="inline-block px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-300 text-indigo-950 font-display font-extrabold text-lg sm:text-2xl shadow-lg">
+              TUNAS GARUDA MUDA
+            </span>
+          </div>
+
+          <!-- Score Summary Boxes -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+              <p class="text-[11px] text-indigo-200">Nilai Akhir (Skala 100)</p>
+              <p id="cert-final-score" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0.0</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+              <p class="text-[11px] text-indigo-200">Total XP</p>
+              <p id="cert-total-xp" class="text-2xl sm:text-3xl font-extrabold text-white">0</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+              <p class="text-[11px] text-indigo-200">Soal Tuntas</p>
+              <p id="cert-solved-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0/40</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+              <p class="text-[11px] text-indigo-200">Akurasi</p>
+              <p id="cert-accuracy" class="text-2xl sm:text-3xl font-extrabold text-sky-300">0%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Breakdown & Recommendations -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Breakdown per Bentuk Soal -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900">Rincian Skor Per Bentuk Soal</h3>
+          <div id="report-type-breakdown" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Rekomendasi Materi Belajar -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900">Rekomendasi Fokus Belajar</h3>
+          <p class="text-xs text-slate-500">Berdasarkan indikator kisi-kisi yang belum terjawab atau masih keliru:</p>
+          <div id="report-recommendations" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE NAVIGATOR DRAWER MODAL -->
+  <div id="mobile-nav-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-slate-900">Pilih Nomor Soal</h3>
+        <button onclick="toggleNavigatorModal()" class="p-1.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Tutup ✕</button>
+      </div>
+      <div id="mobile-navigator-grid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-indigo-950 text-white text-xs sm:text-sm font-bold shadow-xl border border-amber-400/40 animate-pop">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Notifikasi</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND EFFECTS (NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted browsers
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      showToast(soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', soundEnabled ? '🔊' : '🔇');
+    }
+
+    // =========================================================================
+    // 2. DATA KISI-KISI & BANK 40 SOAL LENGKAP (SESUAI DOKUMEN PDF)
+    // =========================================================================
+    const ZONES = [
+      {
+        id: 1,
+        title: 'Zona 1: Sejarah Kelahiran Pancasila',
+        subtitle: 'Perumusan dasar negara, sidang BPUPKI, Panitia Sembilan, & sidang PPKI',
+        icon: '🏛️',
+        color: 'from-red-600 to-rose-700',
+        bgLight: 'bg-red-50',
+        borderLight: 'border-red-200',
+        textAccent: 'text-red-700',
+        questionNumbers: [1, 2, 3, 4, 5, 21, 22, 23, 31, 32, 36, 37]
+      },
+      {
+        id: 2,
+        title: 'Zona 2: Kedudukan & Penerapan Pancasila',
+        subtitle: 'Dasar negara, sumber hukum, pandangan hidup, & pengamalan sila-sila',
+        icon: '🦅',
+        color: 'from-amber-500 to-orange-600',
+        bgLight: 'bg-amber-50',
+        borderLight: 'border-amber-200',
+        textAccent: 'text-amber-800',
+        questionNumbers: [6, 7, 8, 9, 10, 24, 25, 33, 38]
+      },
+      {
+        id: 3,
+        title: 'Zona 3: Norma & Aturan dalam Masyarakat',
+        subtitle: 'Fungsi norma, jenis norma (agama, kesusilaan, kesopanan, hukum), & sanksi',
+        icon: '⚖️',
+        color: 'from-indigo-700 to-blue-800',
+        bgLight: 'bg-indigo-50',
+        borderLight: 'border-indigo-200',
+        textAccent: 'text-indigo-800',
+        questionNumbers: [11, 12, 13, 14, 15, 26, 27, 34, 39]
+      },
+      {
+        id: 4,
+        title: 'Zona 4: Hak & Kewajiban Warga Negara',
+        subtitle: 'Keseimbangan hak-kewajiban, Pasal UUD NRI 1945 (27-30), & bela negara',
+        icon: '🤝',
+        color: 'from-emerald-600 to-teal-700',
+        bgLight: 'bg-emerald-50',
+        borderLight: 'border-emerald-200',
+        textAccent: 'text-emerald-800',
+        questionNumbers: [16, 17, 18, 19, 20, 28, 29, 30, 35, 40]
+      }
+    ];
+
+    const QUESTIONS = [
+      // ==================== PILIHAN GANDA (1 - 20) ====================
+      {
+        no: 1, zone: 1, type: 'PG', level: 'L1 (C1)',
+        materi: 'Sejarah kelahiran Pancasila',
+        indikator: 'Peserta didik dapat mengidentifikasi tokoh yang mengumumkan pembentukan BPUPKI.',
+        stimulus: '',
+        prompt: 'Untuk menarik simpati rakyat Indonesia menjelang kekalahan Jepang dalam Perang Pasifik, pemerintah militer Jepang di Jawa mengumumkan rencana pembentukan BPUPKI (Dokuritsu Junbi Cosakai) pada tanggal 1 Maret 1945. Tokoh Jepang yang mengumumkan pembentukan badan tersebut adalah ....',
+        options: [
+          'Ichibangase Yosio',
+          'Letnan Jenderal Kumakichi Harada',
+          'Laksamana Tadashi Maeda',
+          'Marsekal Hisaichi Terauchi'
+        ],
+        answer: 1,
+        explanation: 'Letnan Jenderal Kumakichi Harada (Panglima Tentara ke-16 Jepang di Jawa) mengumumkan pembentukan BPUPKI pada tanggal 1 Maret 1945.'
+      },
+      {
+        no: 2, zone: 1, type: 'PG', level: 'L2 (C3)',
+        materi: 'Sidang Pertama BPUPKI',
+        indikator: 'Disajikan ilustrasi sidang BPUPKI, peserta didik dapat menentukan pokok pertanyaan ketua BPUPKI.',
+        stimulus: 'Pada tanggal 29 Mei 1945, Gedung Chuo Sangi In di Jakarta dipenuhi oleh para tokoh pergerakan nasional. Dr. K.R.T. Radjiman Wedyodiningrat berdiri membuka sidang pertama BPUPKI dengan mengajukan sebuah pertanyaan fundamental kepada seluruh peserta sidang sebagai syarat utama berdirinya sebuah negara yang berdaulat.',
+        prompt: 'Berdasarkan ilustrasi tersebut, pokok pertanyaan yang diajukan oleh Ketua BPUPKI kepada para anggota sidang adalah ....',
+        options: [
+          'Siapakah tokoh yang paling layak menjadi Presiden pertama Indonesia?',
+          'Apa dasar negara Indonesia yang akan kita bentuk setelah merdeka?',
+          'Bagaimana cara mengusir tentara Sekutu dari wilayah Indonesia?',
+          'Kapan waktu yang paling tepat untuk memproklamasikan kemerdekaan?'
+        ],
+        answer: 1,
+        explanation: 'Pada pembukaan sidang pertama BPUPKI (29 Mei 1945), Dr. K.R.T. Radjiman Wedyodiningrat meminta pandangan para anggota mengenai dasar negara Indonesia merdeka.'
+      },
+      {
+        no: 3, zone: 1, type: 'PG', level: 'L1 (C1)',
+        materi: 'Pidato Ir. Soekarno',
+        indikator: 'Peserta didik dapat menentukan inti Trisila atau Ekasila dari pidato Ir. Soekarno.',
+        stimulus: '',
+        prompt: 'Dalam pidatonya pada tanggal 1 Juni 1945, Ir. Soekarno menyampaikan bahwa lima sila yang diusulkannya dapat diperas menjadi Trisila, dan apabila diperas kembali menjadi Ekasila. Inti dari Ekasila yang dikemukakan oleh Ir. Soekarno adalah ....',
+        options: [
+          'Sosio-nasionalisme',
+          'Sosio-demokrasi',
+          'Gotong Royong',
+          'Musyawarah Mufakat'
+        ],
+        answer: 2,
+        explanation: 'Ir. Soekarno memeras Pancasila menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, dan Ketuhanan), lalu memerasnya menjadi Ekasila yaitu Gotong Royong.'
+      },
+      {
+        no: 4, zone: 1, type: 'PG', level: 'L3 (C4)',
+        materi: 'Pembentukan PPKI',
+        indikator: 'Peserta didik dapat menganalisis tujuan penambahan anggota PPKI.',
+        stimulus: 'Setelah BPUPKI dibubarkan, dibentuklah PPKI pada 7 Agustus 1945 dengan anggota awal sebanyak 21 orang yang dipilih oleh Jepang. Namun, tanpa sepengetahuan pihak Jepang, Ir. Soekarno menambah 6 orang anggota baru sehingga jumlahnya menjadi 27 orang.',
+        prompt: 'Analisis yang paling tepat mengenai tujuan bangsa Indonesia menambah 6 anggota PPKI tanpa sepengetahuan Jepang adalah ....',
+        options: [
+          'Agar Jepang segera memberikan hadiah kemerdekaan lebih cepat dari jadwal semula',
+          'Membuktikan bahwa PPKI adalah badan perjuangan murni milik bangsa Indonesia dan mewakili berbagai golongan',
+          'Untuk menggantikan peran ketua dan wakil ketua PPKI yang sebelumnya ditunjuk oleh Jepang',
+          'Supaya jumlah anggota PPKI sama banyak dengan jumlah anggota BPUPKI sebelumnya'
+        ],
+        answer: 1,
+        explanation: 'Penambahan 6 anggota (Wiranatakusumah, Ki Hajar Dewantara, Mr. Kasman Singodimedjo, Sayuti Melik, Iwa Kusumasumantri, dan Ahmad Soebardjo) bertujuan agar PPKI benar-benar mewakili seluruh golongan dan menegaskan PPKI bukan alat buatan Jepang.'
+      },
+      {
+        no: 5, zone: 1, type: 'PG', level: 'L1 (C1)',
+        materi: 'Sidang PPKI',
+        indikator: 'Peserta didik dapat mengidentifikasi keputusan Sidang II PPKI.',
+        stimulus: '',
+        prompt: 'Pada tanggal 19 Agustus 1945, PPKI menyelenggarakan sidang kedua untuk melengkapi alat kelengkapan pemerintahan negara. Salah satu keputusan penting yang dihasilkan dalam Sidang II PPKI tersebut adalah ....',
+        options: [
+          'Mengesahkan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945',
+          'Memilih Ir. Soekarno sebagai Presiden dan Drs. Moh. Hatta sebagai Wakil Presiden',
+          'Membagi wilayah Republik Indonesia menjadi 8 provinsi beserta penunjukan gubernurnya',
+          'Membentuk Partai Nasional Indonesia (PNI) sebagai partai tunggal negara'
+        ],
+        answer: 2,
+        explanation: 'Sidang II PPKI (19 Agustus 1945) memutuskan pembagian wilayah RI menjadi 8 provinsi, membentuk 12 kementerian negara, dan membentuk Komite Nasional Daerah.'
+      },
+      {
+        no: 6, zone: 2, type: 'PG', level: 'L2 (C3)',
+        materi: 'Kedudukan Pancasila sebagai Dasar Negara',
+        indikator: 'Peserta didik dapat menjelaskan arti Pancasila sebagai Philosofische Grondslag.',
+        stimulus: '',
+        prompt: 'Ir. Soekarno menyebut kedudukan Pancasila sebagai <em>Philosofische Grondslag</em> bagi negara Indonesia merdeka. Dalam praktik ketatanegaraan Indonesia, istilah tersebut mengandung arti bahwa Pancasila berfungsi sebagai ....',
+        options: [
+          'Peraturan teknis harian yang mengatur tata cara perdagangan antarwilayah',
+          'Fundamen, filsafat, dan pikiran yang sedalam-dalamnya untuk mendirikan negara Indonesia merdeka',
+          'Simbol kebudayaan daerah yang hanya berlaku di lingkungan istana kepresidenan',
+          'Dokumen sejarah kuno yang tidak perlu disesuaikan dengan perkembangan zaman'
+        ],
+        answer: 1,
+        explanation: 'Philosofische Grondslag berarti dasar filsafat negara, yaitu fundamen, pikiran sedalam-dalamnya, dan jiwa di atas mana didirikan gedung Indonesia merdeka.'
+      },
+      {
+        no: 7, zone: 2, type: 'PG', level: 'L2 (C3)',
+        materi: 'Pancasila sebagai Sumber Hukum',
+        indikator: 'Peserta didik dapat menerapkan konsep Pancasila sebagai sumber dari segala sumber hukum dalam lingkungan sekolah.',
+        stimulus: '',
+        prompt: 'Pancasila berkedudukan sebagai sumber dari segala sumber hukum di Indonesia. Penerapan konsep tersebut dalam penyusunan peraturan tata tertib di lingkungan sekolah ditunjukkan oleh pernyataan ....',
+        options: [
+          'Tata tertib sekolah dibuat secara sepihak oleh ketua OSIS tanpa persetujuan kepala sekolah',
+          'Aturan sekolah memuat larangan beribadah bagi siswa yang berbeda keyakinan saat jam istirahat',
+          'Tata tertib sekolah disusun berdasarkan nilai keadilan, menghormati martabat siswa, dan selaras dengan aturan pendidikan nasional',
+          'Sanksi pelanggaran tata tertib dibedakan berdasarkan status ekonomi orang tua peserta didik'
+        ],
+        answer: 2,
+        explanation: 'Sebagai sumber dari segala sumber hukum, setiap peraturan—termasuk tata tertib sekolah—tidak boleh bertentangan dengan nilai-nilai ketuhanan, kemanusiaan, persatuan, kerakyatan, dan keadilan dalam Pancasila.'
+      },
+      {
+        no: 8, zone: 2, type: 'PG', level: 'L3 (C4)',
+        materi: 'Pengamalan Sila Pancasila',
+        indikator: 'Peserta didik dapat menganalisis tantangan pengamalan Sila Ketiga di era digital.',
+        stimulus: 'Perkembangan media sosial memudahkan pelajar berinteraksi dengan teman dari berbagai daerah. Namun, kemudahan ini juga sering disalahgunakan oleh oknum tidak bertanggung jawab untuk menyebarkan berita bohong (hoaks) dan ujaran kebencian yang menyinggung suku, agama, ras, dan antargolongan (SARA).',
+        prompt: 'Berdasarkan analisis situasi tersebut, sikap kritis pelajar untuk menjaga pengamalan Sila Ketiga Pancasila di era digital adalah ....',
+        options: [
+          'Langsung membagikan setiap berita viral ke grup kelas agar teman-teman cepat mengetahuinya',
+          'Menyaring kebenaran informasi sebelum membagikan serta menghindari komentar yang memecah belah persatuan',
+          'Berhenti menggunakan perangkat digital dan menolak semua kemajuan teknologi informasi',
+          'Hanya mau berteman di media sosial dengan pengguna yang berasal dari suku dan daerah yang sama'
+        ],
+        answer: 1,
+        explanation: 'Sila Ketiga (Persatuan Indonesia) di era digital diuji oleh hoaks dan polarisasi SARA. Sikap bijak pelajar adalah literasi digital (saring sebelum sharing) demi merawat persatuan.'
+      },
+      {
+        no: 9, zone: 2, type: 'PG', level: 'L2 (C3)',
+        materi: 'Pengamalan Sila Keempat',
+        indikator: 'Peserta didik dapat menentukan tindakan yang mencerminkan pengamalan Sila Keempat dalam musyawarah.',
+        stimulus: '',
+        prompt: 'Kelas 7A sedang mengadakan musyawarah untuk menentukan tema pementasan drama PPKn. Usulan kelompok Raka tidak terpilih karena mayoritas anggota kelas menyepakati tema lain melalui musyawarah mufakat. Tindakan Raka yang mencerminkan pengamalan Sila Keempat Pancasila adalah ....',
+        options: [
+          'Meninggalkan ruang kelas sebagai bentuk protes karena usulannya ditolak',
+          'Menerima keputusan musyawarah dengan lapang dada dan ikut menyukseskan pementasan kelas',
+          'Mempengaruhi teman dekatnya agar tidak mau berlatih drama bersama kelompok lain',
+          'Meminta wali kelas membatalkan hasil musyawarah dan mengulang pemilihan dari awal'
+        ],
+        answer: 1,
+        explanation: 'Pengamalan Sila Keempat menuntut sikap menghargai pendapat orang lain, tidak memaksakan kehendak, dan melaksanakan hasil keputusan musyawarah dengan penuh tanggung jawab.'
+      },
+      {
+        no: 10, zone: 2, type: 'PG', level: 'L2 (C3)',
+        materi: 'Penerapan Nilai Pancasila',
+        indikator: 'Disajikan ilustrasi perilaku, peserta didik dapat menentukan sila Pancasila yang sesuai.',
+        stimulus: 'Saat terjadi bencana banjir di wilayah Lumajang selatan, seluruh siswa SMP Kristen Pelangi Kasih secara sukarela menyisihkan uang saku mereka untuk mengumpulkan bantuan sembako dan selimut bagi para korban tanpa membeda-bedakan latar belakang mereka.',
+        prompt: 'Perilaku para siswa pada ilustrasi di atas merupakan wujud nyata penerapan Pancasila, khususnya sila yang dilambangkan dengan ....',
+        options: [
+          'Bintang bersudut lima',
+          'Rantai emas bermata persegi dan lingkaran',
+          'Pohon beringin',
+          'Kepala banteng'
+        ],
+        answer: 1,
+        explanation: 'Kepedulian sosial dan menolong sesama manusia yang tertimpa musibah adalah pengamalan Sila Kedua (Kemanusiaan yang Adil dan Beradab) yang dilambangkan dengan Rantai Emas.'
+      },
+      {
+        no: 11, zone: 3, type: 'PG', level: 'L2 (C3)',
+        materi: 'Fungsi Norma dalam Masyarakat',
+        indikator: 'Peserta didik dapat mengidentifikasi hal yang bukan merupakan fungsi utama norma.',
+        stimulus: '',
+        prompt: 'Keberadaan norma sangat penting dalam kehidupan bermasyarakat, berbangsa, dan bernegara. Berikut ini yang <strong>BUKAN</strong> merupakan fungsi utama norma dalam masyarakat adalah ....',
+        options: [
+          'Menciptakan ketertiban, keamanan, dan keteraturan sosial di masyarakat',
+          'Menjadi pedoman perilaku tentang hal yang boleh dan tidak boleh dilakukan',
+          'Melindungi hak dan kepentingan setiap warga masyarakat dari tindakan sewenang-wenang',
+          'Membatasi kreativitas warga negara agar tunduk tanpa syarat kepada kelompok tertentu'
+        ],
+        answer: 3,
+        explanation: 'Norma berfungsi menciptakan ketertiban, keadilan, pedoman tingkah laku, dan melindungi hak warga—bukan mengekang kreativitas demi kepentingan kelompok tertentu.'
+      },
+      {
+        no: 12, zone: 3, type: 'PG', level: 'L2 (C3)',
+        materi: 'Jenis-jenis Norma',
+        indikator: 'Disajikan ciri-ciri tertentu, peserta didik dapat menentukan jenis norma yang dimaksud.',
+        stimulus: 'Perhatikan ciri-ciri norma berikut:\n(1) Bersumber dari hati nurani manusia.\n(2) Bersifat universal (berlaku umum bagi seluruh umat manusia).\n(3) Sanksi bagi pelanggarnya berupa rasa penyesalan, gelisah, dan malu pada diri sendiri.',
+        prompt: 'Jenis norma yang sesuai dengan ciri-ciri tersebut adalah norma ....',
+        options: [
+          'Agama',
+          'Kesusilaan',
+          'Kesopanan',
+          'Hukum'
+        ],
+        answer: 1,
+        explanation: 'Norma kesusilaan bersumber dari suara hati nurani manusia dan memiliki sanksi internal berupa rasa bersalah, menyesal, dan gelisah.'
+      },
+      {
+        no: 13, zone: 3, type: 'PG', level: 'L2 (C3)',
+        materi: 'Norma Hukum',
+        indikator: 'Peserta didik dapat menjelaskan alasan sifat sanksi norma hukum lebih tegas.',
+        stimulus: '',
+        prompt: 'Dibandingkan dengan norma agama, norma kesusilaan, dan norma kesopanan, norma hukum memiliki sanksi yang bersifat paling tegas dan nyata (seperti denda atau penjara). Alasan utama sifat sanksi norma hukum lebih tegas adalah karena ....',
+        options: [
+          'Norma hukum sudah ada sejak zaman nenek moyang dan diwariskan secara lisan',
+          'Norma hukum dibuat oleh lembaga negara yang berwenang, bersifat memaksa, dan ditegakkan oleh aparat penegak hukum',
+          'Sanksi norma hukum hanya berlaku apabila pelanggarnya mengakui kesalahan secara sukarela',
+          'Norma hukum mengatur hubungan batiniah manusia dengan Tuhan Yang Maha Esa'
+        ],
+        answer: 1,
+        explanation: 'Norma hukum bersifat mengikat dan memaksa karena dibentuk oleh lembaga negara yang berwenang dan memiliki aparat penegak hukum (polisi, jaksa, hakim) untuk menjatuhkan sanksi.'
+      },
+      {
+        no: 14, zone: 3, type: 'PG', level: 'L2 (C3)',
+        materi: 'Penerapan Norma Kesopanan',
+        indikator: 'Disajikan ilustrasi perilaku sehari-hari, peserta didik dapat menentukan jenis norma yang dipatuhi.',
+        stimulus: 'Setiap pagi sebelum memasuki gerbang sekolah, Edo selalu membungkukkan badan sedikit, tersenyum, dan mengucapkan salam kepada Bapak/Ibu guru yang menyambut di depan gerbang. Ia juga menggunakan bahasa yang santun saat berbicara dengan orang yang lebih tua.',
+        prompt: 'Perilaku yang ditunjukkan oleh Edo merupakan bentuk kepatuhan terhadap norma ....',
+        options: [
+          'Hukum',
+          'Kesopanan',
+          'Kesusilaan',
+          'Adat istiadat tertulis'
+        ],
+        answer: 1,
+        explanation: 'Bersikap ramah, mengucapkan salam, dan bertutur kata santun dalam pergaulan masyarakat merupakan wujud kepatuhan terhadap norma kesopanan.'
+      },
+      {
+        no: 15, zone: 3, type: 'PG', level: 'L2 (C3)',
+        materi: 'Penerapan Norma Kesusilaan',
+        indikator: 'Disajikan kasus kejujuran, peserta didik dapat menentukan wujud pengamalan norma yang sesuai.',
+        stimulus: 'Saat pelaksanaan Sumatif Akhir Semester, Dinda melihat kunci jawaban jatuh di dekat mejanya. Pengawas ruangan sedang menoleh ke arah lain. Hati kecil Dinda berbisik bahwa menyontek adalah perbuatan tidak jujur yang merugikan dirinya sendiri.',
+        prompt: 'Wujud pengamalan norma kesusilaan yang tepat dilakukan oleh Dinda dalam situasi tersebut adalah ....',
+        options: [
+          'Segera menyalin jawaban tersebut dengan cepat agar mendapat nilai sempurna',
+          'Mengabaikan kertas tersebut dan tetap mengerjakan ujian dengan jujur sesuai kemampuannya',
+          'Memberikan kertas jawaban tersebut kepada teman sebangkunya agar tidak ketahuan pengawas',
+          'Menyembunyikan kertas tersebut di bawah sepatu sampai bel istirahat berbunyi'
+        ],
+        answer: 1,
+        explanation: 'Kejujuran yang didorong oleh suara hati nurani untuk tidak berbuat curang merupakan inti pengamalan norma kesusilaan.'
+      },
+      {
+        no: 16, zone: 4, type: 'PG', level: 'L2 (C3)',
+        materi: 'Prinsip Hak dan Kewajiban',
+        indikator: 'Peserta didik dapat menjelaskan prinsip keseimbangan antara hak dan kewajiban warga negara.',
+        stimulus: '',
+        prompt: 'Dalam kehidupan bernegara yang demokratis, pelaksanaan hak dan kewajiban warga negara harus berjalan seimbang. Prinsip utama keseimbangan antara hak dan kewajiban warga negara adalah ....',
+        options: [
+          'Menuntut seluruh hak terlebih dahulu sebelum melaksanakan kewajiban kepada negara',
+          'Mendahulukan pelaksanaan kewajiban dengan penuh tanggung jawab sebelum menuntut hak',
+          'Warga negara hanya memiliki hak, sedangkan kewajiban sepenuhnya menjadi tugas pemerintah',
+          'Kewajiban hanya dilaksanakan apabila negara memberikan imbalan materi kepada warga'
+        ],
+        answer: 1,
+        explanation: 'Hak dan kewajiban bagaikan dua sisi mata uang. Prinsip keseimbangannya adalah mendahulukan kewajiban secara bertanggung jawab baru kemudian memperoleh hak secara adil.'
+      },
+      {
+        no: 17, zone: 4, type: 'PG', level: 'L1 (C1)',
+        materi: 'Pasal UUD NRI Tahun 1945',
+        indikator: 'Peserta didik dapat mengidentifikasi pasal UUD NRI Tahun 1945 yang mengatur persamaan kedudukan dalam hukum.',
+        stimulus: '',
+        prompt: 'Ketentuan UUD NRI Tahun 1945 yang menegaskan bahwa segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan serta wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya tercantum dalam ....',
+        options: [
+          'Pasal 27 Ayat (1)',
+          'Pasal 27 Ayat (2)',
+          'Pasal 29 Ayat (1)',
+          'Pasal 30 Ayat (1)'
+        ],
+        answer: 0,
+        explanation: 'Pasal 27 Ayat (1) UUD NRI Tahun 1945 berbunyi: "Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya."'
+      },
+      {
+        no: 18, zone: 4, type: 'PG', level: 'L2 (C3)',
+        materi: 'Pelaksanaan Kewajiban Warga Negara',
+        indikator: 'Disajikan ketentuan pasal, peserta didik dapat menentukan contoh pelaksanaan kewajiban yang selaras.',
+        stimulus: 'Pasal 23A UUD NRI Tahun 1945 menyatakan bahwa pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara diatur dengan undang-undang.',
+        prompt: 'Contoh pelaksanaan kewajiban warga negara yang selaras dengan ketentuan pasal tersebut adalah ....',
+        options: [
+          'Membayar pajak kendaraan bermotor dan pajak bumi bangunan tepat pada waktunya',
+          'Mengikuti upacara bendera setiap hari Senin di halaman sekolah dengan khidmat',
+          'Menghormati tetangga yang sedang melaksanakan ibadah hari raya keagamaannya',
+          'Menjaga kebersihan sungai dan tidak membuang sampah sembarangan'
+        ],
+        answer: 0,
+        explanation: 'Pasal 23A UUD NRI Tahun 1945 berkaitan dengan kewajiban perpajakan warga negara untuk membiayai pembangunan nasional.'
+      },
+      {
+        no: 19, zone: 4, type: 'PG', level: 'L2 (C3)',
+        materi: 'Kewajiban Menjaga Kebebasan Beragama',
+        indikator: 'Peserta didik dapat menentukan wujud kewajiban warga negara berdasarkan Pasal 29 Ayat (2).',
+        stimulus: '',
+        prompt: 'Pasal 29 Ayat (2) UUD NRI Tahun 1945 menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu. Wujud kewajiban warga negara berdasarkan pasal tersebut adalah ....',
+        options: [
+          'Memaksakan keyakinan agama sendiri kepada teman yang berbeda agama',
+          'Menghormati dan menjaga ketenangan saat pemeluk agama lain sedang beribadah',
+          'Menganggap hanya tradisi agama sendiri yang paling layak dihormati di ruang publik',
+          'Melarang pendirian tempat ibadah di lingkungan masyarakat yang majemuk'
+        ],
+        answer: 1,
+        explanation: 'Jaminan kebebasan beragama dalam Pasal 29 Ayat (2) melahirkan kewajiban bagi setiap warga negara untuk saling bertoleransi dan menghormati kebebasan beribadah umat lain.'
+      },
+      {
+        no: 20, zone: 4, type: 'PG', level: 'L1 (C1)',
+        materi: 'Bela Negara',
+        indikator: 'Peserta didik dapat menentukan pasal UUD NRI Tahun 1945 terkait usaha pertahanan dan keamanan negara.',
+        stimulus: '',
+        prompt: 'Hak dan kewajiban setiap warga negara untuk ikut serta dalam usaha pertahanan dan keamanan negara diatur secara tegas dalam UUD NRI Tahun 1945 yaitu pada ....',
+        options: [
+          'Pasal 28A',
+          'Pasal 29 Ayat (1)',
+          'Pasal 30 Ayat (1)',
+          'Pasal 31 Ayat (1)'
+        ],
+        answer: 2,
+        explanation: 'Pasal 30 Ayat (1) UUD NRI Tahun 1945 menyatakan: "Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara."'
+      },
+
+      // ==================== PILIHAN GANDA KOMPLEKS (21 - 30) ====================
+      {
+        no: 21, zone: 1, type: 'PGK', level: 'L3 (C4)',
+        materi: 'Latar Belakang BPUPKI',
+        indikator: 'Peserta didik dapat menganalisis pernyataan yang tepat mengenai latar belakang dan keanggotaan BPUPKI.',
+        stimulus: 'Cermati pernyataan-pernyataan berikut mengenai sejarah pembentukan dan keanggotaan BPUPKI!',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> pernyataan yang paling tepat mengenai latar belakang dan keanggotaan BPUPKI!',
+        options: [
+          'BPUPKI dibentuk karena posisi Jepang semakin terdesak oleh pasukan Sekutu dalam Perang Pasifik.',
+          'BPUPKI diketuai oleh Dr. K.R.T. Radjiman Wedyodiningrat dengan dua wakil ketua dari Jepang dan Indonesia.',
+          'Seluruh anggota BPUPKI berjumlah 100 orang yang berasal dari kalangan militer Jepang saja.',
+          'BPUPKI dilantik secara resmi bertepatan dengan hari ulang tahun Kaisar Hirohito pada 29 April 1945.'
+        ],
+        answers: [0, 1, 3],
+        explanation: 'BPUPKI dibentuk karena Jepang terdesak Sekutu, dilantik 29 April 1945 (beranggotakan 62 tokoh Indonesia & 7 anggota istimewa Jepang), dan diketuai Dr. Radjiman Wedyodiningrat.'
+      },
+      {
+        no: 22, zone: 1, type: 'PGK', level: 'L1 (C1)',
+        materi: 'Sidang I PPKI',
+        indikator: 'Peserta didik dapat memilih keputusan yang dihasilkan dalam Sidang I PPKI.',
+        stimulus: 'Sehari setelah Proklamasi Kemerdekaan Indonesia, tepatnya pada tanggal 18 Agustus 1945, PPKI menggelar sidang pertamanya.',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> keputusan bersejarah yang dihasilkan dalam Sidang I PPKI tersebut!',
+        options: [
+          'Mengesahkan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.',
+          'Memilih Ir. Soekarno sebagai Presiden dan Drs. Mohammad Hatta sebagai Wakil Presiden RI.',
+          'Membentuk Komite Nasional Indonesia Pusat (KNIP) untuk membantu tugas Presiden sebelum terbentuknya MPR/DPR.',
+          'Menetapkan pembagian wilayah Indonesia menjadi 8 provinsi dari Sumatra hingga Maluku.'
+        ],
+        answers: [0, 1, 2],
+        explanation: 'Sidang I PPKI (18 Agustus 1945) menghasilkan 3 keputusan utama: mengesahkan UUD 1945, memilih Presiden & Wakil Presiden, serta membentuk Komite Nasional. (Pembagian 8 provinsi diputuskan pada Sidang II tanggal 19 Agustus 1945).'
+      },
+      {
+        no: 23, zone: 1, type: 'PGK', level: 'L1 (C1)',
+        materi: 'Perubahan Sila Pertama',
+        indikator: 'Peserta didik dapat mengidentifikasi tokoh-tokoh Islam yang bermusyawarah terkait perubahan Sila Pertama.',
+        stimulus: 'Sebelum Sidang I PPKI dimulai pada pagi hari 18 Agustus 1945, Drs. Mohammad Hatta mengajak beberapa tokoh perwakilan umat Islam bermusyawarah demi menjaga persatuan bangsa Indonesia yang majemuk.',
+        prompt: 'Pilihlah <strong>EMPAT (4)</strong> tokoh Islam yang diajak bermusyawarah oleh Drs. Mohammad Hatta terkait perubahan tujuh kata pada Sila Pertama Piagam Jakarta!',
+        options: [
+          'Ki Bagus Hadikusumo',
+          'K.H. Wahid Hasyim',
+          'Mr. Kasman Singodimedjo',
+          'Teuku Mohammad Hasan',
+          'Dr. K.R.T. Radjiman Wedyodiningrat'
+        ],
+        answers: [0, 1, 2, 3],
+        explanation: 'Empat tokoh Islam yang bermusyawarah bersama Drs. Moh. Hatta sebelum sidang PPKI adalah Ki Bagus Hadikusumo, K.H. Wahid Hasyim, Mr. Kasman Singodimedjo, dan Teuku Mohammad Hasan.'
+      },
+      {
+        no: 24, zone: 2, type: 'PGK', level: 'L2 (C3)',
+        materi: 'Fungsi Pancasila',
+        indikator: 'Peserta didik dapat membedakan pernyataan yang mencerminkan fungsi Pancasila sebagai Pandangan Hidup Bangsa.',
+        stimulus: 'Selain sebagai dasar negara, Pancasila juga berkedudukan sebagai Pandangan Hidup Bangsa Indonesia (<em>Way of Life</em>).',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> pernyataan yang mencerminkan fungsi Pancasila sebagai Pandangan Hidup Bangsa dalam kehidupan sehari-hari!',
+        options: [
+          'Menjadi petunjuk arah bagi warga negara dalam bersikap dan bertingkah laku sehari-hari.',
+          'Menjadi pegangan hidup untuk memecahkan berbagai persoalan sosial dan budaya di masyarakat.',
+          'Menjadi pedoman penyusunan pasal-pasal dalam undang-undang oleh lembaga legislatif.',
+          'Menjadi sumber motivasi dan pedoman hidup rukun di tengah keberagaman suku dan agama.'
+        ],
+        answers: [0, 1, 3],
+        explanation: 'Sebagai Pandangan Hidup Bangsa (Way of Life), Pancasila berfungsi sebagai pedoman sikap, petunjuk arah kehidupan sehari-hari, dan pemecah masalah sosial masyarakat. (Opsi C lebih merujuk pada fungsi dasar negara/sumber hukum).'
+      },
+      {
+        no: 25, zone: 2, type: 'PGK', level: 'L2 (C3)',
+        materi: 'Penerapan Sila Kedua dan Kelima',
+        indikator: 'Peserta didik dapat memilih perilaku nyata yang mencerminkan pengamalan Sila Kedua dan Kelima Pancasila.',
+        stimulus: '',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> perilaku nyata pelajar di sekolah yang mencerminkan pengamalan Sila Kedua dan Sila Kelima Pancasila!',
+        options: [
+          'Menjenguk teman sekelas yang sedang dirawat di rumah sakit tanpa membeda-bedakan latar belakangnya.',
+          'Membiasakan hidup hemat, tidak bergaya hidup mewah, serta gemar menabung.',
+          'Menghargai hasil karya teman dan bersikap adil saat membagi tugas kelompok.',
+          'Memaksakan pendapat pribadi dalam rapat pengurus OSIS agar segera disetujui.'
+        ],
+        answers: [0, 1, 2],
+        explanation: 'Menjenguk teman sakit mencerminkan Sila Kedua (kemanusiaan), sedangkan hidup hemat, tidak boros, dan menghargai karya orang lain mencerminkan Sila Kelima (keadilan sosial).'
+      },
+      {
+        no: 26, zone: 3, type: 'PGK', level: 'L2 (C3)',
+        materi: 'Ciri-ciri Norma',
+        indikator: 'Peserta didik dapat membandingkan ciri-ciri Norma Kesopanan dan Norma Hukum secara tepat.',
+        stimulus: '',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> pernyataan perbandingan yang <strong>TEPAT</strong> antara Norma Kesopanan dan Norma Hukum!',
+        options: [
+          'Norma kesopanan bersumber dari pergaulan masyarakat setempat, sedangkan norma hukum bersumber dari lembaga negara yang berwenang.',
+          'Sanksi norma kesopanan berupa celaan atau dikucilkan masyarakat, sedangkan sanksi norma hukum bersifat tegas dan memaksa (denda/penjara).',
+          'Norma kesopanan berlaku sama di seluruh dunia, sedangkan norma hukum hanya berlaku di lingkungan keluarga.',
+          'Norma hukum bersifat tertulis dalam peraturan perundang-undangan, sedangkan norma kesopanan umumnya tidak tertulis.'
+        ],
+        answers: [0, 1, 3],
+        explanation: 'Norma kesopanan bersumber dari pergaulan masyarakat setempat (relatif/tidak tertulis, sanksi sosial), sedangkan norma hukum dibuat lembaga resmi negara (tertulis, memaksa, sanksi tegas).'
+      },
+      {
+        no: 27, zone: 3, type: 'PGK', level: 'L3 (C4)',
+        materi: 'Dampak Pelanggaran Norma',
+        indikator: 'Peserta didik dapat menganalisis akibat yang terjadi apabila masyarakat mengabaikan norma dan aturan.',
+        stimulus: 'Bayangkan sebuah persimpangan jalan raya yang padat kendaraan, namun seluruh pengendara mengabaikan lampu lalu lintas dan rambu jalan.',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> dampak negatif yang pasti terjadi apabila masyarakat mengabaikan norma dan aturan!',
+        options: [
+          'Terjadinya kekacauan sosial (<em>chaos</em>) dan hilangnya rasa aman di tengah masyarakat.',
+          'Meningkatnya pelanggaran hak orang lain serta potensi konflik antarkelompok.',
+          'Terwujudnya kebebasan mutlak yang membuat kehidupan masyarakat semakin harmonis.',
+          'Menurunnya wibawa hukum serta rusaknya sendi-sendi ketertiban umum.'
+        ],
+        answers: [0, 1, 3],
+        explanation: 'Pengabaian norma akan menimbulkan kekacauan, hilangnya rasa aman, konflik sosial, dan pelanggaran hak warga lain.'
+      },
+      {
+        no: 28, zone: 4, type: 'PGK', level: 'L3 (C5)',
+        materi: 'Ketentuan Pasal UUD 1945',
+        indikator: 'Peserta didik dapat mengevaluasi pernyataan yang sesuai dengan ketentuan Pasal 27 dan Pasal 29 UUD NRI Tahun 1945.',
+        stimulus: '',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> pernyataan yang sesuai dengan ketentuan Pasal 27 dan Pasal 29 UUD NRI Tahun 1945!',
+        options: [
+          'Setiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan (Pasal 27 Ayat 2).',
+          'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara (Pasal 27 Ayat 3).',
+          'Negara berdasar atas Ketuhanan Yang Maha Esa dan menjamin kemerdekaan penduduk untuk beribadat (Pasal 29 Ayat 1 & 2).',
+          'Pemerintah berhak menentukan satu agama resmi yang wajib dipeluk oleh seluruh warga negara.'
+        ],
+        answers: [0, 1, 2],
+        explanation: 'Pasal 27 mengatur persamaan di depan hukum, hak pekerjaan/penghidupan layak, dan bela negara. Pasal 29 menegaskan dasar Ketuhanan YME dan jaminan kebebasan beragama.'
+      },
+      {
+        no: 29, zone: 4, type: 'PGK', level: 'L2 (C3)',
+        materi: 'Kewajiban Siswa di Sekolah',
+        indikator: 'Peserta didik dapat menentukan tindakan yang termasuk kewajiban siswa di lingkungan sekolah.',
+        stimulus: '',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> tindakan yang merupakan kewajiban utama peserta didik di lingkungan SMP Kristen Pelangi Kasih!',
+        options: [
+          'Menaati tata tertib sekolah serta mengenakan seragam sekolah sesuai jadwal yang ditentukan.',
+          'Menghormati Bapak/Ibu guru, staf sekolah, dan menyayangi sesama teman.',
+          'Menjaga kebersihan ruang kelas, fasilitas laboratorium, dan lingkungan sekolah.',
+          'Mendapatkan nilai rapor yang bagus tanpa perlu mengerjakan tugas dan penilaian.'
+        ],
+        answers: [0, 1, 2],
+        explanation: 'Menaati tata tertib, menghormati guru/sesama siswa, dan menjaga fasilitas sekolah adalah kewajiban siswa. Mendapatkan bimbingan dan penilaian yang objektif adalah hak siswa setelah belajar.'
+      },
+      {
+        no: 30, zone: 4, type: 'PGK', level: 'L2 (C3)',
+        materi: 'Kewajiban Warga Negara di Masyarakat',
+        indikator: 'Peserta didik dapat menentukan tindakan yang merupakan wujud kewajiban warga negara di masyarakat.',
+        stimulus: '',
+        prompt: 'Pilihlah <strong>TIGA (3)</strong> tindakan yang merupakan wujud pelaksanaan kewajiban warga negara di lingkungan masyarakat!',
+        options: [
+          'Ikut serta dalam kegiatan kerja bakti membersihkan selokan dan fasilitas umum lingkungan.',
+          'Menjaga keamanan dan ketertiban lingkungan melalui partisipasi siskamling sesuai aturan.',
+          'Menghormati tetangga yang sedang melaksanakan acara ibadah atau tradisi keagamaan.',
+          'Memutar musik dengan volume sangat keras hingga larut malam demi kesenangan pribadi.'
+        ],
+        answers: [0, 1, 2],
+        explanation: 'Kerja bakti, menjaga ketertiban lingkungan, dan bertoleransi antarwarga adalah wujud kewajiban warga negara dalam hidup bermasyarakat.'
+      },
+
+      // ==================== ISIAN SINGKAT (31 - 35) ====================
+      {
+        no: 31, zone: 1, type: 'ISIAN', level: 'L1 (C1)',
+        materi: 'Tokoh BPUPKI',
+        indikator: 'Peserta didik dapat menyebutkan tokoh yang menjabat sebagai Wakil Ketua BPUPKI beserta asalnya.',
+        stimulus: '',
+        prompt: 'Dalam struktur kepengurusan BPUPKI, Dr. K.R.T. Radjiman Wedyodiningrat didampingi oleh dua orang Wakil Ketua yang berasal dari Jepang dan Indonesia. Tuliskan nama kedua Wakil Ketua BPUPKI tersebut beserta asalnya!',
+        placeholder: 'Contoh: Nama Tokoh 1 (Jepang) dan Nama Tokoh 2 (Indonesia)...',
+        keywords: ['ichibangase', 'soeroso', 'suroso'],
+        sampleAnswer: 'Ichibangase Yosio (dari Jepang) dan Raden Pandji Soeroso / R.P. Soeroso (dari Indonesia).',
+        explanation: 'BPUPKI memiliki dua Wakil Ketua, yaitu Ichibangase Yosio (perwakilan Jepang) dan R.P. Soeroso (perwakilan Indonesia sekaligus kepala sekretariat).'
+      },
+      {
+        no: 32, zone: 1, type: 'ISIAN', level: 'L1 (C1)',
+        materi: 'Piagam Jakarta',
+        indikator: 'Peserta didik dapat menuliskan bunyi asli Sila Pertama dalam naskah Piagam Jakarta.',
+        stimulus: '',
+        prompt: 'Pada tanggal 22 Juni 1945, Panitia Sembilan berhasil merumuskan naskah Piagam Jakarta (<em>Jakarta Charter</em>). Tuliskan bunyi asli Sila Pertama yang tercantum dalam naskah Piagam Jakarta sebelum diubah pada 18 Agustus 1945!',
+        placeholder: 'Ketuhanan dengan kewajiban...',
+        keywords: ['ketuhanan', 'syariat islam', 'pemeluk'],
+        sampleAnswer: 'Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.',
+        explanation: 'Bunyi asli Sila Pertama Piagam Jakarta adalah "Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya", yang kemudian disepakati diubah menjadi "Ketuhanan Yang Maha Esa" demi persatuan bangsa.'
+      },
+      {
+        no: 33, zone: 2, type: 'ISIAN', level: 'L1 (C1)',
+        materi: 'Lambang Pancasila',
+        indikator: 'Peserta didik dapat menyebutkan lambang Sila Pertama hingga Sila Kelima Pancasila secara berurutan.',
+        stimulus: '',
+        prompt: 'Pada perisai di dada burung Garuda Pancasila terdapat lima simbol yang melambangkan sila-sila Pancasila. Tuliskan lambang Sila Pertama hingga Sila Kelima Pancasila secara berurutan!',
+        placeholder: 'Sila 1: ..., Sila 2: ..., Sila 3: ..., Sila 4: ..., Sila 5: ...',
+        keywords: ['bintang', 'rantai', 'beringin', 'banteng', 'padi'],
+        sampleAnswer: '1. Bintang, 2. Rantai, 3. Pohon Beringin, 4. Kepala Banteng, 5. Padi dan Kapas.',
+        explanation: 'Urutan lambang Pancasila pada perisai Garuda: Sila 1 (Bintang), Sila 2 (Rantai Emas), Sila 3 (Pohon Beringin), Sila 4 (Kepala Banteng), dan Sila 5 (Padi dan Kapas).'
+      },
+      {
+        no: 34, zone: 3, type: 'ISIAN', level: 'L2 (C3)',
+        materi: 'Perbedaan Norma Agama dan Kesusilaan',
+        indikator: 'Peserta didik dapat menjelaskan perbedaan sumber dan bentuk sanksi antara Norma Agama dan Norma Kesusilaan.',
+        stimulus: '',
+        prompt: 'Jelaskan secara singkat perbedaan <strong>sumber</strong> dan <strong>bentuk sanksi</strong> antara Norma Agama dan Norma Kesusilaan!',
+        placeholder: 'Norma Agama bersumber dari..., sanksinya... Sedangkan Norma Kesusilaan...',
+        keywords: ['tuhan', 'hati nurani', 'dosa', 'menyesal'],
+        sampleAnswer: 'Norma Agama bersumber dari wahyu Tuhan Yang Maha Esa dengan sanksi berupa dosa/balasan di akhirat; sedangkan Norma Kesusilaan bersumber dari hati nurani manusia dengan sanksi berupa rasa bersalah, penyesalan, dan gelisah.',
+        explanation: 'Perbedaan utamanya terletak pada sumber (wahyu Tuhan vs hati nurani manusia) dan sanksi (dosa/akhirat vs rasa menyesal/malu pada diri sendiri).'
+      },
+      {
+        no: 35, zone: 4, type: 'ISIAN', level: 'L2 (C3)',
+        materi: 'Hak dan Kewajiban di Keluarga',
+        indikator: 'Peserta didik dapat memberikan contoh nyata pelaksanaan hak dan kewajiban anak di lingkungan keluarga.',
+        stimulus: '',
+        prompt: 'Tuliskan masing-masing <strong>1 (satu)</strong> contoh nyata pelaksanaan <strong>hak</strong> anak dan <strong>kewajiban</strong> anak di lingkungan keluarga!',
+        placeholder: 'Hak anak: ... | Kewajiban anak: ...',
+        keywords: ['kasih sayang', 'orang tua', 'membantu', 'belajar'],
+        sampleAnswer: 'Hak anak: Mendapatkan kasih sayang, perlindungan, dan pendidikan dari orang tua. Kewajiban anak: Menghormati orang tua, belajar dengan tekun, serta membantu pekerjaan rumah.',
+        explanation: 'Di lingkungan keluarga, hak anak meliputi kasih sayang, nafkah, dan pendidikan; sedangkan kewajibannya antara lain menghormati orang tua dan membantu tugas rumah.'
+      },
+
+      // ==================== URAIAN / HOTS CHALLENGE (36 - 40) ====================
+      {
+        no: 36, zone: 1, type: 'URAIAN', level: 'L3 (C4)',
+        materi: 'Usulan Dasar Negara',
+        indikator: 'Peserta didik dapat membandingkan usulan rumusan dasar negara dari para tokoh pada Sidang Pertama BPUPKI.',
+        stimulus: 'Pada Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945), tiga tokoh nasional yaitu Mr. Mohammad Yamin, Prof. Dr. Mr. Soepomo, dan Ir. Soekarno menyampaikan gagasan rumusan dasar negara Indonesia merdeka.',
+        prompt: 'Bandingkan persamaan dan perbedaan pokok usulan rumusan dasar negara dari ketiga tokoh tersebut (Mr. Moh. Yamin, Prof. Dr. Soepomo, dan Ir. Soekarno)!',
+        rubric: [
+          'Menyebutkan tanggal penyampaian usulan masing-masing tokoh (Moh. Yamin 29 Mei, Soepomo 31 Mei, Ir. Soekarno 1 Juni 1945).',
+          'Menjelaskan persamaan pokok: sama-sama terdiri atas 5 asas/prinsip yang berakar pada nilai kebangsaan, kemanusiaan, kerakyatan/musyawarah, dan kesejahteraan.',
+          'Menjelaskan perbedaan khas: Moh. Yamin menyampaikan usulan lisan & tertulis; Soepomo menekankan konsep negara integralistik (persatuan/kekeluargaan); Ir. Soekarno memberi nama "Pancasila" serta menawarkan pemerasan menjadi Trisila dan Ekasila.'
+        ],
+        sampleAnswer: 'Persamaan: Ketiganya sama-sama mengusulkan lima dasar/asas negara merdeka yang berakar pada kepribadian bangsa Indonesia (nilai ketuhanan, kemanusiaan, persatuan, musyawarah, dan keadilan/kesejahteraan). Perbedaan: (1) Mr. Moh. Yamin (29 Mei 1945) menyampaikan rumusan secara lisan dan tertulis; (2) Prof. Dr. Soepomo (31 Mei 1945) menekankan teori negara integralistik/persatuan kekeluargaan; (3) Ir. Soekarno (1 Juni 1945) secara resmi menamakan lima dasar tersebut "Pancasila" dan memerasnya menjadi Trisila serta Ekasila (Gotong Royong).'
+      },
+      {
+        no: 37, zone: 1, type: 'URAIAN', level: 'L2 (C3)',
+        materi: 'Panitia Sembilan',
+        indikator: 'Peserta didik dapat menjelaskan tujuan pembentukan Panitia Sembilan serta menyebutkan tokoh-tokoh di dalamnya.',
+        stimulus: '',
+        prompt: 'Jelaskan tujuan pembentukan Panitia Sembilan setelah Sidang Pertama BPUPKI serta sebutkan kesembilan tokoh yang menjadi anggotanya!',
+        rubric: [
+          'Menjelaskan tujuan pembentukan Panitia Sembilan: menampung, membahas, dan merumuskan usulan dasar negara dari para anggota BPUPKI menjadi satu rancangan pembukaan hukum dasar (Piagam Jakarta).',
+          'Menyebutkan tokoh golongan kebangsaan (Ir. Soekarno sebagai ketua, Drs. Moh. Hatta, Mr. A.A. Maramis, Mr. Ahmad Soebardjo, Mr. Moh. Yamin).',
+          'Menyebutkan tokoh golongan Islam (Abikoesno Tjokrosoejoso, Abdul Kahar Muzakir, H. Agus Salim, K.H. Wahid Hasyim).'
+        ],
+        sampleAnswer: 'Tujuan pembentukan Panitia Sembilan adalah menampung, membahas, dan menyelaraskan berbagai usulan rumusan dasar negara dari para anggota BPUPKI sehingga menghasilkan naskah Piagam Jakarta (22 Juni 1945). Anggota Panitia Sembilan (9 tokoh): (1) Ir. Soekarno (Ketua), (2) Drs. Mohammad Hatta, (3) Mr. A.A. Maramis, (4) Abikoesno Tjokrosoejoso, (5) Abdul Kahar Muzakir, (6) H. Agus Salim, (7) Mr. Ahmad Soebardjo, (8) K.H. Wahid Hasyim, dan (9) Mr. Mohammad Yamin.'
+      },
+      {
+        no: 38, zone: 2, type: 'URAIAN', level: 'L3 (C4)',
+        materi: 'Urgensi Dasar Negara',
+        indikator: 'Peserta didik dapat menganalisis dampak negatif apabila bangsa Indonesia tidak memiliki dasar negara.',
+        stimulus: 'Dasar negara diibaratkan sebagai fondasi utama sebuah bangunan megah. Tanpa fondasi yang kokoh, bangunan tersebut akan mudah roboh.',
+        prompt: 'Analisislah minimal <strong>3 (tiga) dampak negatif</strong> yang akan dialami bangsa Indonesia apabila tidak memiliki dasar negara!',
+        rubric: [
+          'Dampak arah tujuan: Bangsa dan negara tidak memiliki pedoman atau arah tujuan yang jelas dalam menyelenggarakan pemerintahan.',
+          'Dampak hukum: Tidak ada sumber hukum tertinggi sehingga peraturan perundang-undangan menjadi kacau dan bertentangan.',
+          'Dampak persatuan: Mudah terpecah belah oleh konflik SARA, kepentingan golongan, maupun ancaman ideologi asing karena tidak memiliki pemersatu bangsa.'
+        ],
+        sampleAnswer: 'Apabila Indonesia tidak memiliki dasar negara, dampak negatif yang terjadi antara lain: (1) Negara tidak memiliki arah, pedoman, dan tujuan yang jelas dalam menjalankan pemerintahan dan pembangunan; (2) Tidak adanya sumber dari segala sumber hukum sehingga aturan hukum menjadi tumpang tindih dan rawan kesewenang-wenangan; (3) Bangsa Indonesia yang sangat majemuk akan mudah terpecah belah akibat konflik antargolongan dan tidak memiliki filter terhadap pengaruh ideologi asing yang merusak.'
+      },
+      {
+        no: 39, zone: 3, type: 'URAIAN', level: 'L3 (C4)',
+        materi: 'Analisis Pelanggaran Norma',
+        indikator: 'Disajikan suatu kasus pelanggaran, peserta didik dapat menganalisis jenis norma yang dilanggar beserta sanksi dan dampaknya.',
+        stimulus: 'Studi Kasus: Andi adalah pelajar kelas 7 yang sering mengendarai sepeda motor ke sekolah tanpa memiliki Surat Izin Mengemudi (SIM) dan tidak memakai helm. Saat ditegur petugas keamanan sekolah, Andi justru menjawab dengan nada tinggi dan berkata kasar.',
+        prompt: 'Berdasarkan kasus di atas, analisislah: (a) Jenis-jenis norma yang dilanggar oleh Andi, (b) Sanksi yang diterima Andi dari masing-masing norma tersebut, dan (c) Dampak perbuatan Andi bagi dirinya dan orang lain!',
+        rubric: [
+          'Mengidentifikasi 2 jenis norma yang dilanggar: Norma Hukum (berkendara tanpa SIM & helm) dan Norma Kesopanan (berbicara kasar/nada tinggi kepada petugas yang lebih tua).',
+          'Menjelaskan sanksi masing-masing: Sanksi Norma Hukum berupa tilang/denda/penahanan kendaraan oleh polisi; Sanksi Norma Kesopanan berupa teguran, celaan, atau sanksi tata tertib sekolah.',
+          'Menganalisis dampak: Membahayakan keselamatan jiwa diri sendiri dan pengguna jalan lain, serta merusak hubungan sosial dan nama baik di sekolah.'
+        ],
+        sampleAnswer: '(a) Jenis norma yang dilanggar: Pertama, Norma Hukum karena mengendarai motor di bawah umur tanpa SIM dan tidak mengenakan helm sesuai UU Lalu Lintas. Kedua, Norma Kesopanan karena membentak dan berkata kasar kepada petugas sekolah yang lebih tua. (b) Sanksi: Untuk norma hukum dikenai sanksi tilang/denda oleh kepolisian; untuk norma kesopanan dikenai teguran, rasa malu, dan pembinaan tata tertib sekolah. (c) Dampak: Membahayakan keselamatan diri sendiri maupun pengguna jalan lain serta menciptakan ketidakharmonisan di lingkungan sekolah.'
+      },
+      {
+        no: 40, zone: 4, type: 'URAIAN', level: 'L3 (C5)',
+        materi: 'Prinsip Keseimbangan Hak dan Kewajiban',
+        indikator: 'Peserta didik dapat menjelaskan alasan pelaksanaan kewajiban harus didahulukan serta mengaitkannya dengan pasal UUD NRI Tahun 1945.',
+        stimulus: '',
+        prompt: 'Mengapa pelaksanaan kewajiban warga negara harus didahulukan sebelum menuntut hak? Jelaskan alasan logisnya serta kaitkan jawabanmu dengan ketentuan pasal dalam UUD NRI Tahun 1945 (misalnya Pasal 27, Pasal 28J, atau Pasal 30)!',
+        rubric: [
+          'Menjelaskan alasan logis: Hak seseorang baru dapat terpenuhi secara adil apabila orang lain melaksanakan kewajibannya, serta mencegah sikap egois/menuntut tanpa berkontribusi.',
+          'Mengaitkan dengan Pasal 28J Ayat (1) UUD NRI Tahun 1945 (kewajiban menghormati hak asasi manusia orang lain dalam tertib kehidupan bermasyarakat).',
+          'Menambahkan keterkaitan dengan Pasal 27 Ayat (1)/(3) atau Pasal 30 Ayat (1) tentang kewajiban menjunjung hukum dan bela negara.'
+        ],
+        sampleAnswer: 'Alasan kewajiban harus didahulukan sebelum menuntut hak adalah karena terpenuhinya hak setiap warga negara sangat bergantung pada pelaksanaan kewajiban warga negara lainnya. Jika semua orang hanya menuntut hak tanpa menjalankan kewajiban, akan timbul kekacauan dan pelanggaran hak orang lain. Hal ini selaras dengan Pasal 28J Ayat (1) UUD NRI Tahun 1945 yang menegaskan bahwa setiap orang wajib menghormati hak asasi manusia orang lain dalam tertib kehidupan bermasyarakat, berbangsa, dan bernegara, serta Pasal 27 Ayat (1) tentang kewajiban menjunjung tinggi hukum dan pemerintahan.'
+      }
+    ];
+
+    const BADGES = [
+      { id: 'b1', name: 'Perintis Garuda', icon: '🌱', desc: 'Menjawab 5 soal pertama', reqSolved: 5 },
+      { id: 'b2', name: 'Penjaga Sila', icon: '🛡️', desc: 'Menjawab 15 soal', reqSolved: 15 },
+      { id: 'b3', name: 'Ahli Konstitusi', icon: '📜', desc: 'Menjawab 30 soal', reqSolved: 30 },
+      { id: 'b4', name: 'Duta Pancasila', icon: '👑', desc: 'Menuntaskan 40 soal', reqSolved: 40 }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    let state = {
+      studentName: '',
+      studentClass: '7A',
+      xp: 0,
+      streak: 0,
+      energy: 5,
+      // responses[qNo] = { submitted: bool, isCorrect: bool, scoreRatio: 0..1, userAnswer: any, flagged: bool, rubricChecked: [] }
+      responses: {}
+    };
+
+    let session = {
+      mode: 'full', // 'zone' or 'full'
+      zoneId: null,
+      queue: [], // array of question numbers
+      currentIndex: 0,
+      timerSeconds: 3600,
+      timerInterval: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('mpi_ppkn7_psas1_2026');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        // Fallback default state
+      }
+      document.getElementById('input-student-name').value = state.studentName || '';
+      document.getElementById('input-student-class').value = state.studentClass || '7A';
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('mpi_ppkn7_psas1_2026', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      state.studentName = document.getElementById('input-student-name').value;
+      state.studentClass = document.getElementById('input-student-class').value;
+      saveState();
+    }
+
+    function resetAllProgress() {
+      // Custom inline confirmation toast/action instead of confirm()
+      if (!window._confirmResetPending) {
+        window._confirmResetPending = true;
+        showToast('Klik sekali lagi tombol Reset untuk menghapus semua progres!', '⚠️');
+        setTimeout(() => { window._confirmResetPending = false; }, 4000);
+        return;
+      }
+      window._confirmResetPending = false;
+      state.xp = 0;
+      state.streak = 0;
+      state.energy = 5;
+      state.responses = {};
+      saveState();
+      updateDashboardUI();
+      renderBlueprintTable();
+      showToast('Seluruh progres berhasil direset!', '🔄');
+    }
+
+    // =========================================================================
+    // 4. VIEW SWITCHING & DASHBOARD UPDATES
+    // =========================================================================
+    function switchView(viewName) {
+      playTone('click');
+      ['hub', 'arena', 'blueprint', 'report'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+        const navBtn = document.getElementById('nav-' + v);
+        if (navBtn) {
+          navBtn.classList.remove('bg-white', 'text-indigo-950', 'shadow-sm');
+          navBtn.classList.add('text-slate-600');
+        }
+        const mnavBtn = document.getElementById('mnav-' + v);
+        if (mnavBtn) {
+          mnavBtn.classList.remove('bg-indigo-900', 'text-white');
+          mnavBtn.classList.add('text-slate-600');
+        }
+      });
+
+      document.getElementById('view-' + viewName).classList.remove('hidden');
+      const activeNav = document.getElementById('nav-' + viewName);
+      if (activeNav) {
+        activeNav.classList.add('bg-white', 'text-indigo-950', 'shadow-sm');
+        activeNav.classList.remove('text-slate-600');
+      }
+      const activeMnav = document.getElementById('mnav-' + viewName);
+      if (activeMnav) {
+        activeMnav.classList.add('bg-indigo-900', 'text-white');
+        activeMnav.classList.remove('text-slate-600');
+      }
+
+      if (viewName !== 'arena' && session.timerInterval) {
+        clearInterval(session.timerInterval);
+        session.timerInterval = null;
+      }
+
+      if (viewName === 'hub') updateDashboardUI();
+      if (viewName === 'blueprint') renderBlueprintTable();
+      if (viewName === 'report') renderReportView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function computeMetrics() {
+      let solvedCount = 0;
+      let totalScorePoints = 0; // Each question normalized to 1.0 -> max 40.0
+      let correctFullCount = 0;
+
+      let cogStats = {
+        L1: { total: 0, done: 0 },
+        L2: { total: 0, done: 0 },
+        L3: { total: 0, done: 0 }
+      };
+
+      QUESTIONS.forEach(q => {
+        const lvlKey = q.level.substring(0, 2);
+        if (cogStats[lvlKey]) cogStats[lvlKey].total++;
+
+        const resp = state.responses[q.no];
+        if (resp && resp.submitted) {
+          solvedCount++;
+          const ratio = typeof resp.scoreRatio === 'number' ? resp.scoreRatio : (resp.isCorrect ? 1 : 0);
+          totalScorePoints += ratio;
+          if (ratio >= 0.75) {
+            correctFullCount++;
+            if (cogStats[lvlKey]) cogStats[lvlKey].done++;
+          }
+        }
+      });
+
+      const accuracy = solvedCount > 0 ? Math.round((correctFullCount / solvedCount) * 100) : 0;
+      const grade100 = ((totalScorePoints / QUESTIONS.length) * 100).toFixed(1);
+
+      return { solvedCount, totalScorePoints, correctFullCount, accuracy, grade100, cogStats };
+    }
+
+    function getRankInfo(solvedCount, grade100) {
+      const score = parseFloat(grade100);
+      if (solvedCount >= 35 && score >= 85) return { title: 'Duta Pancasila Utama', icon: '👑' };
+      if (solvedCount >= 25 && score >= 70) return { title: 'Ksatria Garuda Nusantara', icon: '🦅' };
+      if (solvedCount >= 10) return { title: 'Pelajar Pelopor Pancasila', icon: '🏅' };
+      return { title: 'Tunas Garuda Muda', icon: '🛡️' };
+    }
+
+    function updateDashboardUI() {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.solvedCount, m.grade100);
+
+      // HUD
+      document.getElementById('hud-streak').textContent = state.streak;
+      document.getElementById('hud-xp').textContent = state.xp;
+      document.getElementById('hud-energy').textContent = state.energy;
+
+      // Hero Rank & Progress
+      document.getElementById('rank-title').textContent = rank.title;
+      document.getElementById('rank-badge-icon').textContent = rank.icon;
+      const pct = Math.round((m.solvedCount / 40) * 100);
+      document.getElementById('hub-progress-text').textContent = `${m.solvedCount} / 40 Soal (${pct}%)`;
+      document.getElementById('hub-progress-bar').style.width = `${pct}%`;
+
+      // Stats Cards
+      document.getElementById('stat-xp').textContent = `${state.xp} XP`;
+      document.getElementById('stat-completed').innerHTML = `${m.solvedCount} <span class="text-xs font-semibold text-slate-400">/ 40</span>`;
+      document.getElementById('stat-accuracy').textContent = `${m.accuracy}%`;
+      document.getElementById('stat-grade').textContent = m.grade100;
+
+      // Cognitive Bars
+      ['L1', 'L2', 'L3'].forEach(lvl => {
+        const item = m.cogStats[lvl];
+        const lkey = lvl.toLowerCase();
+        const barPct = item.total > 0 ? Math.round((item.done / item.total) * 100) : 0;
+        document.getElementById(`cog-${lkey}-text`).textContent = `${item.done}/${item.total}`;
+        document.getElementById(`cog-${lkey}-bar`).style.width = `${barPct}%`;
+      });
+
+      // Badges
+      const badgesHtml = BADGES.map(b => {
+        const unlocked = m.solvedCount >= b.reqSolved;
+        return `
+          <div title="${b.name}: ${b.desc}" class="p-2 rounded-xl border text-center transition ${unlocked ? 'bg-amber-400/20 border-amber-300 text-white' : 'bg-white/5 border-white/10 text-indigo-300/40 grayscale'}">
+            <div class="text-lg sm:text-xl">${b.icon}</div>
+            <div class="text-[10px] font-bold truncate mt-0.5">${b.name}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('badges-container').innerHTML = badgesHtml;
+
+      // Zones Grid
+      const zonesHtml = ZONES.map(z => {
+        const totalInZone = z.questionNumbers.length;
+        const doneInZone = z.questionNumbers.filter(n => state.responses[n] && state.responses[n].submitted).length;
+        const zonePct = Math.round((doneInZone / totalInZone) * 100);
+
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 hover:border-indigo-300 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${z.color} text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                  ${z.icon}
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${z.bgLight} ${z.textAccent} border ${z.borderLight} mb-1">
+                    Soal No. ${z.questionNumbers.join(', ')}
+                  </span>
+                  <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">${z.title}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${z.subtitle}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-slate-500">Progres Zona</span>
+                <span class="${z.textAccent}">${doneInZone} / ${totalInZone} Soal (${zonePct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r ${z.color} rounded-full transition-all duration-500" style="width: ${zonePct}%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] font-semibold text-slate-400">PG • PGK • Isian • Uraian</span>
+              <button onclick="startZoneMission(${z.id})"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r ${z.color} text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 transition transform active:scale-95">
+                ${doneInZone > 0 && doneInZone < totalInZone ? 'Lanjutkan Misi →' : (doneInZone === totalInZone ? 'Ulangi / Tinjau Zona' : 'Mulai Misi Zona →')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('zones-grid').innerHTML = zonesHtml;
+    }
+
+    // =========================================================================
+    // 5. ARENA ENGINE (ZONE MISSION & FULL 40-QUESTION SIMULATION)
+    // =========================================================================
+    function startZoneMission(zoneId, startQuestionNo = null) {
+      const zone = ZONES.find(z => z.id === zoneId);
+      if (!zone) return;
+
+      session.mode = 'zone';
+      session.zoneId = zoneId;
+      session.queue = [...zone.questionNumbers];
+      session.currentIndex = startQuestionNo ? Math.max(0, session.queue.indexOf(startQuestionNo)) : 0;
+      session.timerSeconds = zone.questionNumbers.length * 90; // 1.5 mins per question
+
+      document.getElementById('arena-mode-badge').textContent = `Misi Zona ${zone.id}`;
+      document.getElementById('arena-title').textContent = zone.title;
+
+      switchView('arena');
+      startSessionTimer();
+      renderCurrentQuestion();
+    }
+
+    function startFullExam(startQuestionNo = 1) {
+      session.mode = 'full';
+      session.zoneId = null;
+      session.queue = QUESTIONS.map(q => q.no);
+      session.currentIndex = Math.max(0, session.queue.indexOf(startQuestionNo));
+      session.timerSeconds = 60 * 60; // 60 minutes simulation
+
+      document.getElementById('arena-mode-badge').textContent = 'Simulasi Ujian Lengkap';
+      document.getElementById('arena-title').textContent = 'PSAS 1 Pendidikan Pancasila Kelas 7 (40 Soal)';
+
+      switchView('arena');
+      startSessionTimer();
+      renderCurrentQuestion();
+    }
+
+    function startSessionTimer() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateTimerDisplay();
+      session.timerInterval = setInterval(() => {
+        if (session.timerSeconds > 0) {
+          session.timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(session.timerInterval);
+          showToast('Waktu simulasi habis! Menampilkan rapor akhir.', '⏰');
+          finishSessionAndShowReport();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(session.timerSeconds / 60).toString().padStart(2, '0');
+      const secs = (session.timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('arena-timer').textContent = `${mins}:${secs}`;
+    }
+
+    function getCurrentQuestion() {
+      const qNo = session.queue[session.currentIndex];
+      return QUESTIONS.find(q => q.no === qNo);
+    }
+
+    function renderCurrentQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const resp = state.responses[q.no] || {};
+      const zoneObj = ZONES.find(z => z.id === q.zone);
+
+      // Header badges
+      document.getElementById('q-number-badge').textContent = `Soal No. ${q.no}`;
+      const typeLabels = {
+        PG: 'Pilihan Ganda',
+        PGK: 'Pilihan Ganda Kompleks (Multi-Jawaban)',
+        ISIAN: 'Isian Singkat',
+        URAIAN: 'Uraian / HOTS Challenge'
+      };
+      document.getElementById('q-type-badge').textContent = typeLabels[q.type] || q.type;
+      document.getElementById('q-level-badge').textContent = q.level;
+      document.getElementById('q-materi-text').textContent = q.materi;
+      document.getElementById('q-zone-text').textContent = zoneObj ? zoneObj.title : '';
+      document.getElementById('q-flag-checkbox').checked = !!resp.flagged;
+
+      // Stimulus
+      const stimBox = document.getElementById('q-stimulus-box');
+      if (q.stimulus && q.stimulus.trim() !== '') {
+        stimBox.classList.remove('hidden');
+        document.getElementById('q-stimulus-text').innerHTML = q.stimulus.replace(/\n/g, '<br/>');
+      } else {
+        stimBox.classList.add('hidden');
+      }
+
+      // Prompt
+      document.getElementById('q-prompt-text').innerHTML = q.prompt;
+
+      // Render Answer Area by Question Type
+      const area = document.getElementById('q-answer-area');
+      area.innerHTML = '';
+
+      if (q.type === 'PG') {
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((optText, idx) => {
+          const isSelected = resp.userAnswer === idx;
+          const isSubmitted = !!resp.submitted;
+          let cardStyle = 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 bg-white';
+          let badgeStyle = 'bg-slate-100 text-slate-700';
+
+          if (isSubmitted) {
+            if (idx === q.answer) {
+              cardStyle = 'border-emerald-500 bg-emerald-50/80 ring-2 ring-emerald-500/20';
+              badgeStyle = 'bg-emerald-600 text-white';
+            } else if (isSelected && idx !== q.answer) {
+              cardStyle = 'border-rose-500 bg-rose-50/80 ring-2 ring-rose-500/20';
+              badgeStyle = 'bg-rose-600 text-white';
+            } else {
+              cardStyle = 'border-slate-200 bg-slate-50/60 opacity-75';
+            }
+          } else if (isSelected) {
+            cardStyle = 'border-indigo-600 bg-indigo-50';
+            badgeStyle = 'bg-indigo-600 text-white';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => selectPGAnswer(idx);
+          btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${cardStyle}`;
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-extrabold text-xs sm:text-sm shrink-0 ${badgeStyle}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug">${optText}</span>
+          `;
+          area.appendChild(btn);
+        });
+      } else if (q.type === 'PGK') {
+        const selectedArr = Array.isArray(resp.userAnswer) ? resp.userAnswer : [];
+        const isSubmitted = !!resp.submitted;
+
+        const hint = document.createElement('p');
+        hint.className = 'text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-100';
+        hint.textContent = '☑️ Centang lebih dari satu pernyataan yang benar, lalu klik tombol "Periksa Jawaban".';
+        area.appendChild(hint);
+
+        q.options.forEach((optText, idx) => {
+          const checked = selectedArr.includes(idx);
+          const isTrueOption = q.answers.includes(idx);
+          let rowStyle = checked ? 'border-indigo-600 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-300';
+
+          if (isSubmitted) {
+            if (isTrueOption && checked) rowStyle = 'border-emerald-500 bg-emerald-50';
+            else if (isTrueOption && !checked) rowStyle = 'border-amber-400 bg-amber-50';
+            else if (!isTrueOption && checked) rowStyle = 'border-rose-500 bg-rose-50';
+            else rowStyle = 'border-slate-200 bg-slate-50 opacity-75';
+          }
+
+          const label = document.createElement('label');
+          label.className = `flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition ${rowStyle}`;
+          label.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePGKOption(${idx})"
+              class="mt-1 w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" />
+            <div class="flex-1 text-sm sm:text-base font-medium text-slate-800 leading-snug">
+              ${optText}
+              ${isSubmitted ? `<span class="ml-2 inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${isTrueOption ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-slate-700'}">${isTrueOption ? 'Pernyataan Benar' : 'Pernyataan Kurang Tepat'}</span>` : ''}
+            </div>
+          `;
+          area.appendChild(label);
+        });
+
+        const submitBtn = document.createElement('button');
+        submitBtn.type = 'button';
+        submitBtn.onclick = submitPGKAnswer;
+        submitBtn.className = 'mt-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-indigo-900 hover:from-indigo-600 hover:to-indigo-800 text-white text-xs sm:text-sm font-bold shadow-md transition';
+        submitBtn.textContent = isSubmitted ? 'Periksa Ulang Jawaban Kompleks' : 'Periksa Jawaban Kompleks ✓';
+        area.appendChild(submitBtn);
+
+      } else if (q.type === 'ISIAN') {
+        const currentVal = typeof resp.userAnswer === 'string' ? resp.userAnswer : '';
+        const isSubmitted = !!resp.submitted;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-3';
+        wrapper.innerHTML = `
+          <label class="block text-xs font-bold text-slate-600">Ketik Jawaban Singkatmu di Bawah Ini:</label>
+          <input type="text" id="isian-input-field" value="${currentVal.replace(/"/g, '&quot;')}" placeholder="${q.placeholder || 'Ketik jawabanmu...'}"
+            class="w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm sm:text-base font-semibold text-slate-900 bg-slate-50 focus:bg-white transition" />
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="submitIsianAnswer()"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-indigo-900 hover:from-indigo-600 hover:to-indigo-800 text-white text-xs sm:text-sm font-bold shadow-md transition">
+              ${isSubmitted ? 'Cek Ulang Jawaban' : 'Kirim & Periksa Jawaban ✓'}
+            </button>
+          </div>
+          ${isSubmitted ? `
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+              <strong>Kunci Jawaban Referensi:</strong> ${q.sampleAnswer}
+            </div>
+          ` : ''}
+        `;
+        area.appendChild(wrapper);
+
+      } else if (q.type === 'URAIAN') {
+        const currentVal = typeof resp.userAnswer === 'string' ? resp.userAnswer : '';
+        const checkedRubric = Array.isArray(resp.rubricChecked) ? resp.rubricChecked : [];
+        const isSubmitted = !!resp.submitted;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-4';
+        wrapper.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Tuliskan Analisis / Jawaban Uraianmu:</label>
+            <textarea id="uraian-textarea" rows="4" placeholder="Tuliskan penjelasan lengkap dengan bahasamu sendiri..."
+              class="w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm sm:text-base text-slate-900 bg-slate-50 focus:bg-white transition leading-relaxed">${currentVal}</textarea>
+          </div>
+          <button type="button" onclick="revealUraianRubric()"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs sm:text-sm font-bold shadow-md transition">
+            ${isSubmitted ? 'Perbarui Jawaban & Rubrik Penilaian' : 'Buka Kunci Jawaban & Rubrik Penilaian Mandiri 🔍'}
+          </button>
+        `;
+        area.appendChild(wrapper);
+
+        if (isSubmitted) {
+          const rubricBox = document.createElement('div');
+          rubricBox.className = 'p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3 animate-pop';
+          rubricBox.innerHTML = `
+            <div class="space-y-1">
+              <h4 class="font-display font-extrabold text-sm text-indigo-950">Rubrik Penilaian Mandiri (Self-Assessment)</h4>
+              <p class="text-xs text-slate-600">Bandingkan jawabanmu dengan kunci di bawah ini, lalu centang poin-poin penting yang sudah berhasil kamu jelaskan:</p>
+            </div>
+            <div class="space-y-2">
+              ${q.rubric.map((rItem, rIdx) => `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-indigo-100 cursor-pointer hover:bg-indigo-50/40">
+                  <input type="checkbox" ${checkedRubric.includes(rIdx) ? 'checked' : ''} onchange="toggleUraianRubric(${rIdx})"
+                    class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span class="text-xs sm:text-sm text-slate-800 font-medium">${rItem}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-emerald-800 block mb-1">📖 Kunci Jawaban Lengkap:</strong>
+              ${q.sampleAnswer}
+            </div>
+          `;
+          area.appendChild(rubricBox);
+        }
+      }
+
+      // Render Feedback Box if submitted
+      const fbBox = document.getElementById('q-feedback-box');
+      if (resp.submitted) {
+        fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950', 'bg-amber-50', 'border-amber-300', 'text-amber-950');
+        const ratio = typeof resp.scoreRatio === 'number' ? resp.scoreRatio : (resp.isCorrect ? 1 : 0);
+        const iconEl = document.getElementById('q-feedback-icon');
+        const titleEl = document.getElementById('q-feedback-title');
+        const xpEl = document.getElementById('q-feedback-xp');
+
+        if (ratio >= 0.8) {
+          fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+          iconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 font-bold bg-emerald-600 text-white';
+          iconEl.textContent = '✓';
+          titleEl.textContent = 'Luar Biasa! Jawabanmu Tepat';
+          xpEl.textContent = `+${Math.round(ratio * 25)} XP`;
+        } else if (ratio > 0) {
+          fbBox.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+          iconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 font-bold bg-amber-500 text-white';
+          iconEl.textContent = '!';
+          titleEl.textContent = `Sebagian Tepat (${Math.round(ratio * 100)}%)`;
+          xpEl.textContent = `+${Math.round(ratio * 25)} XP`;
+        } else {
+          fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+          iconEl.className = 'w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 font-bold bg-rose-600 text-white';
+          iconEl.textContent = '✕';
+          titleEl.textContent = 'Kurang Tepat — Pelajari Pembahasannya';
+          xpEl.textContent = '+0 XP';
+        }
+        document.getElementById('q-feedback-explanation').textContent = q.explanation;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      // Position & Navigation buttons
+      document.getElementById('q-pos-current').textContent = session.currentIndex + 1;
+      document.getElementById('q-pos-total').textContent = session.queue.length;
+      document.getElementById('btn-prev-q').disabled = session.currentIndex === 0;
+      document.getElementById('btn-next-q').textContent = session.currentIndex === session.queue.length - 1 ? 'Selesai & Rapor →' : 'Selanjutnya →';
+
+      renderQuestionNavigator();
+    }
+
+    // =========================================================================
+    // 6. ANSWER EVALUATION HANDLERS
+    // =========================================================================
+    function awardXPAndStreak(qNo, newRatio) {
+      const prev = state.responses[qNo];
+      const prevRatio = prev && prev.submitted ? (prev.scoreRatio || 0) : 0;
+
+      if (newRatio > prevRatio) {
+        const gainedXP = Math.round((newRatio - prevRatio) * 25);
+        state.xp += gainedXP;
+      }
+
+      if (newRatio >= 0.8) {
+        if (!prev || !prev.submitted) {
+          state.streak++;
+        }
+        playTone('correct');
+      } else {
+        state.streak = 0;
+        if (state.energy > 1) state.energy--;
+        playTone('wrong');
+      }
+      updateDashboardUI();
+    }
+
+    function selectPGAnswer(optIdx) {
+      const q = getCurrentQuestion();
+      const isCorrect = optIdx === q.answer;
+      const ratio = isCorrect ? 1 : 0;
+
+      awardXPAndStreak(q.no, ratio);
+      state.responses[q.no] = {
+        ...(state.responses[q.no] || {}),
+        submitted: true,
+        isCorrect,
+        scoreRatio: ratio,
+        userAnswer: optIdx
+      };
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function togglePGKOption(optIdx) {
+      const q = getCurrentQuestion();
+      const prev = state.responses[q.no] || {};
+      let arr = Array.isArray(prev.userAnswer) ? [...prev.userAnswer] : [];
+      if (arr.includes(optIdx)) {
+        arr = arr.filter(i => i !== optIdx);
+      } else {
+        arr.push(optIdx);
+      }
+      state.responses[q.no] = {
+        ...prev,
+        userAnswer: arr
+      };
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function submitPGKAnswer() {
+      const q = getCurrentQuestion();
+      const prev = state.responses[q.no] || {};
+      const selected = Array.isArray(prev.userAnswer) ? prev.userAnswer : [];
+
+      if (selected.length === 0) {
+        showToast('Pilih minimal satu pernyataan terlebih dahulu!', '⚠️');
+        return;
+      }
+
+      // Partial credit calculation: correct picks minus wrong picks divided by total true answers
+      let correctPicks = 0;
+      let wrongPicks = 0;
+      selected.forEach(idx => {
+        if (q.answers.includes(idx)) correctPicks++;
+        else wrongPicks++;
+      });
+
+      const rawScore = Math.max(0, correctPicks - wrongPicks) / q.answers.length;
+      const ratio = Number(rawScore.toFixed(2));
+      const isCorrect = ratio >= 0.99;
+
+      awardXPAndStreak(q.no, ratio);
+      state.responses[q.no] = {
+        ...prev,
+        submitted: true,
+        isCorrect,
+        scoreRatio: ratio,
+        userAnswer: selected
+      };
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function submitIsianAnswer() {
+      const q = getCurrentQuestion();
+      const inputEl = document.getElementById('isian-input-field');
+      const val = inputEl ? inputEl.value.trim() : '';
+
+      if (!val) {
+        showToast('Ketikkan jawaban singkatmu terlebih dahulu!', '⚠️');
+        return;
+      }
+
+      const lowerVal = val.toLowerCase();
+      let matchedCount = 0;
+      q.keywords.forEach(kw => {
+        if (lowerVal.includes(kw.toLowerCase())) matchedCount++;
+      });
+
+      // Match at least half of expected keywords for full score
+      const threshold = Math.max(1, Math.ceil(q.keywords.length * 0.6));
+      const ratio = matchedCount >= threshold ? 1 : (matchedCount > 0 ? 0.5 : 0);
+      const isCorrect = ratio >= 0.8;
+
+      awardXPAndStreak(q.no, ratio);
+      state.responses[q.no] = {
+        ...(state.responses[q.no] || {}),
+        submitted: true,
+        isCorrect,
+        scoreRatio: ratio,
+        userAnswer: val
+      };
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function revealUraianRubric() {
+      const q = getCurrentQuestion();
+      const ta = document.getElementById('uraian-textarea');
+      const val = ta ? ta.value.trim() : '';
+
+      if (val.length < 10) {
+        showToast('Tuliskan jawaban uraian minimal 1 kalimat terlebih dahulu!', '✍️');
+        return;
+      }
+
+      const prev = state.responses[q.no] || {};
+      const checked = Array.isArray(prev.rubricChecked) ? prev.rubricChecked : [0];
+      const ratio = Number((checked.length / q.rubric.length).toFixed(2));
+
+      awardXPAndStreak(q.no, ratio);
+      state.responses[q.no] = {
+        ...prev,
+        submitted: true,
+        isCorrect: ratio >= 0.66,
+        scoreRatio: ratio,
+        userAnswer: val,
+        rubricChecked: checked
+      };
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function toggleUraianRubric(rIdx) {
+      const q = getCurrentQuestion();
+      const prev = state.responses[q.no] || {};
+      let checked = Array.isArray(prev.rubricChecked) ? [...prev.rubricChecked] : [];
+      if (checked.includes(rIdx)) checked = checked.filter(i => i !== rIdx);
+      else checked.push(rIdx);
+
+      const ratio = Number((checked.length / q.rubric.length).toFixed(2));
+      awardXPAndStreak(q.no, ratio);
+      state.responses[q.no] = {
+        ...prev,
+        submitted: true,
+        isCorrect: ratio >= 0.66,
+        scoreRatio: ratio,
+        rubricChecked: checked
+      };
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      const q = getCurrentQuestion();
+      const isFlagged = document.getElementById('q-flag-checkbox').checked;
+      state.responses[q.no] = {
+        ...(state.responses[q.no] || {}),
+        flagged: isFlagged
+      };
+      saveState();
+      renderQuestionNavigator();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        playTone('click');
+        session.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      playTone('click');
+      if (session.currentIndex < session.queue.length - 1) {
+        session.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishSessionAndShowReport();
+      }
+    }
+
+    function jumpToSessionIndex(idx) {
+      playTone('click');
+      session.currentIndex = idx;
+      renderCurrentQuestion();
+      document.getElementById('mobile-nav-modal').classList.add('hidden');
+      document.getElementById('mobile-nav-modal').classList.remove('flex');
+    }
+
+    function renderQuestionNavigator() {
+      const answeredInQueue = session.queue.filter(n => state.responses[n] && state.responses[n].submitted).length;
+      document.getElementById('nav-answered-count').textContent = `${answeredInQueue} / ${session.queue.length} Terjawab`;
+
+      const buttonsHtml = session.queue.map((qNo, idx) => {
+        const resp = state.responses[qNo] || {};
+        const isCurrent = idx === session.currentIndex;
+
+        let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (resp.flagged) {
+          cls = 'bg-amber-400 text-indigo-950 border-amber-500';
+        } else if (resp.submitted) {
+          cls = (resp.scoreRatio || 0) >= 0.75
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        }
+
+        if (isCurrent) {
+          cls += ' ring-2 ring-indigo-950 ring-offset-1 scale-105';
+        }
+
+        return `
+          <button onclick="jumpToSessionIndex(${idx})"
+            class="h-10 rounded-xl border font-display font-extrabold text-xs transition ${cls}">
+            ${qNo}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('q-navigator-grid').innerHTML = buttonsHtml;
+      document.getElementById('mobile-navigator-grid').innerHTML = buttonsHtml;
+    }
+
+    function toggleNavigatorModal() {
+      const modal = document.getElementById('mobile-nav-modal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    function finishSessionAndShowReport() {
+      switchView('report');
+    }
+
+    // =========================================================================
+    // 7. BLUEPRINT TABLE & FINAL REPORT RENDERERS
+    // =========================================================================
+    function renderBlueprintTable() {
+      const zFilter = document.getElementById('filter-zone').value;
+      const tFilter = document.getElementById('filter-type').value;
+
+      const filtered = QUESTIONS.filter(q => {
+        const matchZ = zFilter === 'all' || String(q.zone) === zFilter;
+        const matchT = tFilter === 'all' || q.type === tFilter;
+        return matchZ && matchT;
+      });
+
+      const tbody = document.getElementById('blueprint-tbody');
+      tbody.innerHTML = filtered.map(q => {
+        const resp = state.responses[q.no];
+        let statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">Belum</span>';
+        if (resp && resp.submitted) {
+          statusBadge = (resp.scoreRatio || 0) >= 0.75
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Tuntas ✓</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Perlu Ulang</span>';
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-3.5 font-display font-extrabold text-indigo-950">${q.no}</td>
+            <td class="py-3 px-3.5 font-semibold text-slate-800">${q.materi}</td>
+            <td class="py-3 px-3.5 text-slate-600 max-w-md">${q.indikator}</td>
+            <td class="py-3 px-3.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-800 font-bold text-xs">${q.level}</span></td>
+            <td class="py-3 px-3.5 whitespace-nowrap font-semibold text-xs text-slate-700">${q.type}</td>
+            <td class="py-3 px-3.5 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-3 px-3.5 text-right whitespace-nowrap">
+              <button onclick="startZoneMission(${q.zone}, ${q.no})"
+                class="px-3 py-1.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold transition">
+                Latih
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderReportView() {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.solvedCount, m.grade100);
+
+      const sName = state.studentName && state.studentName.trim() !== '' ? state.studentName.trim() : 'Peserta Didik Kelas 7';
+      document.getElementById('cert-student-name').textContent = sName;
+      document.getElementById('cert-student-class').textContent = state.studentClass || '7';
+      document.getElementById('cert-predicate').textContent = rank.title.toUpperCase();
+      document.getElementById('cert-final-score').textContent = m.grade100;
+      document.getElementById('cert-total-xp').textContent = `${state.xp} XP`;
+      document.getElementById('cert-solved-count').textContent = `${m.solvedCount}/40`;
+      document.getElementById('cert-accuracy').textContent = `${m.accuracy}%`;
+
+      // Breakdown per type
+      const types = [
+        { key: 'PG', label: 'Pilihan Ganda (No. 1–20)', color: 'bg-indigo-600' },
+        { key: 'PGK', label: 'Pilihan Ganda Kompleks (No. 21–30)', color: 'bg-amber-500' },
+        { key: 'ISIAN', label: 'Isian Singkat (No. 31–35)', color: 'bg-sky-600' },
+        { key: 'URAIAN', label: 'Uraian / HOTS (No. 36–40)', color: 'bg-rose-600' }
+      ];
+
+      document.getElementById('report-type-breakdown').innerHTML = types.map(t => {
+        const qs = QUESTIONS.filter(q => q.type === t.key);
+        let pts = 0;
+        qs.forEach(q => {
+          const r = state.responses[q.no];
+          if (r && r.submitted) pts += (r.scoreRatio || 0);
+        });
+        const pct = Math.round((pts / qs.length) * 100);
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-800">${t.label}</span>
+              <span class="text-indigo-900">${pts.toFixed(1)} / ${qs.length} Poin (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${t.color} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Recommendations list
+      const weakQuestions = QUESTIONS.filter(q => {
+        const r = state.responses[q.no];
+        return !r || !r.submitted || (r.scoreRatio || 0) < 0.75;
+      });
+
+      const recContainer = document.getElementById('report-recommendations');
+      if (weakQuestions.length === 0) {
+        recContainer.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold">
+            🎉 Selamat! Kamu telah menguasai seluruh 40 indikator kisi-kisi PSAS 1 dengan sangat baik!
+          </div>
+        `;
+      } else {
+        recContainer.innerHTML = weakQuestions.slice(0, 12).map(q => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">No. ${q.no} • ${q.materi}</p>
+              <p class="text-[11px] text-slate-500 truncate">${q.indikator}</p>
+            </div>
+            <button onclick="startZoneMission(${q.zone}, ${q.no})"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+              Pelajari
+            </button>
+          </div>
+        `).join('') + (weakQuestions.length > 12 ? `<p class="text-[11px] text-slate-400 text-center pt-1">Dan ${weakQuestions.length - 12} indikator lainnya di tab Kisi-Kisi.</p>` : '');
+      }
+    }
+
+    // =========================================================================
+    // 8. TOAST HELPER & INITIALIZATION
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateDashboardUI();
+      renderBlueprintTable();
+    });
+  </script>
+</body>
+</html>
